@@ -1274,7 +1274,7 @@ app.get('/projeto/:tok', (req, res) => {
 app.use(async (req, res, next) => {
   try {
     const filePath = path.posix.normalize(decodeURIComponent(req.path));
-    if (!/^\/(docs|programas)(\/|$)/i.test(filePath)) return next();
+        if (!/^\/(apps|docs|programas)(\/|$)/i.test(filePath)) return next();
     req.user = await currentUser(req);
     res.set('Cache-Control', 'private, no-store');
     onlyOwner(req, res, next);
