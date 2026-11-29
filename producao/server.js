@@ -1278,13 +1278,22 @@ app.use(async (req, res, next) => {
     req.user = await currentUser(req);
     res.set('Cache-Control', 'private, no-store');
     /* aplicativos privados (ELOS FINANCE, ELOS PREV): sem login da coordenação, mostra a tela de entrada da Elos */
-    if (!req.user?.isOwner && /^\/apps\//i.test(filePath) && /\.html$/i.test(filePath) && req.method === 'GET') return res.status(req.user ? 403 : 401).type('html').send(APP_LOGIN(!!req.user));
+    if ((APPS_LOCK || !req.user?.isOwner) && /^\/apps\//i.test(filePath) && /\.html$/i.test(filePath) && req.method === 'GET') return res.status(req.user ? 403 : 401).type('html').send(APP_LOGIN(!!req.user));
     onlyOwner(req, res, next);
   } catch (err) { next(err); }
 });
 /* atalhos dos aplicativos da Elos (abrem só com o login da coordenação) */
 const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html' };
-app.get('/:app(finance|prev|prev-africa)', (req, res) => res.set('Cache-Control', 'private, no-store').redirect(302, ELOS_APPS[req.params.app]));
+/* acesso fechado: só a coordenação (login da proprietária). ELOS_APPS_LOCK=1 no Render fecha para todos, inclusive a coordenação. */
+const APPS_LOCK = process.env.ELOS_APPS_LOCK === '1';
+app.get('/:app(finance|prev|prev-africa)', async (req, res, next) => {
+  try {
+    const u = await currentUser(req);
+    res.set('Cache-Control', 'private, no-store');
+    if (APPS_LOCK || !u?.isOwner) return res.status(u ? 403 : 401).type('html').send(APP_LOGIN(!!u));
+    res.redirect(302, ELOS_APPS[req.params.app]);
+  } catch (e) { next(e); }
+});
 function APP_LOGIN(logged) {
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Elos 360° Global · acesso restrito</title><script src="/elos-shim.js"></script>' +
     '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#07142a,#0d2a6b);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:20px}img{width:min(320px,80vw);border-radius:14px;box-shadow:0 10px 30px #0006}button{margin-top:18px;border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,#f0d386,#c9a24a);color:#06123a;font:700 15px system-ui;cursor:pointer}p{color:#c8d3ee;max-width:420px}</style></head><body><div>' +
