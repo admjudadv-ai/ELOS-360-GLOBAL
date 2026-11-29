@@ -241,7 +241,7 @@ const E=()=>S.empresas.find(e=>e.id===S.cur);
 function log(a){S.log.unshift({t:new Date().toISOString(),a,e:E()?.razao||''});S.log=S.log.slice(0,300)}
 function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{const js=JSON.stringify(S);try{localStorage.setItem('efin_is11',js)}catch(e){}if(DB&&UID){try{await DB.doc('efin/'+UID).set({s:js,t:Date.now()})}catch(e){toast('Não foi possível salvar na nuvem agora; seus dados ficam neste aparelho.')}}},500)}
 async function load(){try{const l=localStorage.getItem('efin_is11');if(l)S=Object.assign(blank(),JSON.parse(l))}catch(e){}
-  try{const c=window.claude;if(c){const [db,us]=await Promise.all([c.use('db'),c.use('user')]);if(db&&us){UID=await us.id();DB=db;const t=setTimeout(()=>{},10000);const snap=await db.doc('efin/'+UID).get();clearTimeout(t);const v=snap&&(snap.data?snap.data():snap);if(v&&v.s){S=Object.assign(blank(),JSON.parse(v.s))}}}}catch(e){}
+  try{const c=window.claude;if(c){const [db,us]=await Promise.all([c.use('db'),c.use('user')]);if(db&&us){UID=await us.id();DB=db;const t=setTimeout(()=>{},10000);const snap=await db.doc('efin/'+UID).get();clearTimeout(t);const v=snap&&(snap.data?snap.data():snap);if(v&&v.s){S=Object.assign(blank(),JSON.parse(v.s))};window.__efinOK=true}}}catch(e){}
   LOADED=true;boot()}
 
 /* ---------- validações de documentos (CPF e CNPJ, inclusive alfanumérico) ---------- */
@@ -528,7 +528,8 @@ function demo(){const id=uid();S.empresas.push({id,razao:'EMPRESA DEMONSTRAÇÃO
 function setLang(l){LANG=LANGS[l]?l:'pt';S.cfg.lang=LANG;document.documentElement.lang=LOC[LANG];$('#lang').value=LANG;render();translate(document.body)}
 $('#lang').onchange=e=>{setLang(e.target.value);save()};
 new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)translate(nd);else if(nd.nodeType===3&&nd.parentNode)translate(nd.parentNode)}}).observe(document.body,{childList:true,subtree:true});
-function boot(){nav();if(S.cfg.pin)lock();poke();setLang(S.cfg.lang||'pt')}
+function seedPSP(){const L=[['ELOS 360 GLOBAL INOVA SIMPLES (I.S.)','ELOS 360 GLOBAL','70274183000119'],['DMPS GLOBAL INOVA SIMPLES (I.S.)','DMPS GLOBAL','70345856000184'],['IGREJA PENTECOSTAL RESTAURACAO EM CRISTO IS 11 INOVA SIMPLES (I.S.)','Igreja Restauração em Cristo IS11','70348388000100']];if(!window.__efinOK||(S.cfg.seeds||[]).includes('psp1'))return;let n=0;L.forEach(([r,f,c])=>{if(S.empresas.length>=6||S.empresas.some(e=>onlyD(e.cnpj)===c))return;const o={id:uid(),razao:r,fantasia:f,cnpj:c,pais:'Brasil',regime:'Inova Simples',cidade:'Osasco / SP',saldo:0};S.empresas.push(o);n++;if(!S.cur)S.cur=o.id;const k=S.cur;S.cur=o.id;D();S.cur=k});S.cfg.seeds=[...(S.cfg.seeds||[]),'psp1'];if(n){log('Cadastro inicial das empresas da coordenação ('+n+')');save()}}
+function boot(){seedPSP();nav();if(S.cfg.pin)lock();poke();setLang(S.cfg.lang||'pt')}
 nav();render();load();
 }
 </script>
