@@ -1214,6 +1214,15 @@ async function eloraCEO(system, msgs, user, web) {
   if (!pool || !dbReady) return dmpsParceira();
   try {
     const now = Date.now(), put = (col, id, data) => pool.query('INSERT INTO elos_docs(col,id,data,updated) VALUES($1,$2,$3,$4) ON CONFLICT (col,id) DO NOTHING', [col, id, data, now]);
+    await put('r_crm', 'unhas_cariocas_osasco_plaza', {
+      Nome: 'Unhas Cariocas — Osasco Plaza Shopping',
+      Perfil: 'parceiro',
+      Contato: 'WhatsApp (11) 91697-4027 · https://www.instagram.com/unhascariocasosasco/',
+      Etapa: 'ativo',
+      Projeto: 'Network Global · Beleza e bem-estar · Osasco/SP',
+      Origem: 'Cadastro da coordenação',
+      t: now
+    });
     await put('r_crm', 'dmps_global', { Nome: 'DMPS Global — Legal & Business Advisory', Perfil: 'investidor', Contato: 'dmps.advisory@dmps.com.br · WhatsApp +258 85 761 3514 · dmps.com.br', Etapa: 'ativo', Projeto: 'Parceria estratégica · cliente e investidora Elo Infinito 360°', Origem: 'Parceira estratégica', t: now });
     await put('invn', 'dmps_global', { nome: 'DMPS Global', emp: 'DMPS Global — Legal & Business Advisory', pais: 'BR', ct: 'dmps.advisory@dmps.com.br · +258 85 761 3514', perfil: 'Parceira estratégica · cliente', nivel: 'infinito', valor: '1000000', moeda: 'USD', setores: 'Todos os setores', msg: 'Cliente da Elos 360° Global, parceira estratégica e investidora no nível máximo (Elo Infinito 360°).', st: 'contrato', parceira: true, t: now, up: now });
     await put('cfg', 'parceiro_destaque', { nome: 'DMPS Global', site: 'https://dmps.com.br', nivel: 'Elo Infinito 360°', papel: 'Cliente · parceira estratégica · investidora no nível máximo' });
@@ -1251,6 +1260,7 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'não encontrado' })
 /* sistema Elos */
 /* imagens da parceria Rede Mulheres Incríveis: buscadas na origem oficial e guardadas em memória */
 const PARC_IMG = {
+  'unhas-cariocas-osasco-plaza.png': 'https://osascoplaza.com.br/wp-content/uploads/2022/08/loja_Unhas-Cariocas.png',
   'rede-mulheres-logo.png': 'https://media.base44.com/images/public/6af906f767b1b105d1a39c34/bb0301dcb_logo-rede-mulheres-incriveis.png'
 };
 const PARC_CACHE = new Map();
