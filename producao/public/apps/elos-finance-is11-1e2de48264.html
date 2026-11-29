@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ELOS FINANCE">
-<meta name="theme-color" content="#071a4a">
+<meta name="theme-color" content="#07142a">
 <title>ELOS FINANCE IS11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
    PICTURE: painel com saldo grande, fluxo de 30 dias e agenda do dia
    COLOUR and TYPE: azul-marinho ELOS, ouro de acento, branco; Montserrat (marca) + Inter (números)
    LAYOUT: barra lateral no computador, barra inferior no celular; um módulo por tela */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070d1f);--card:light-dark(#fff,#0e1834);--ink:light-dark(#0b1633,#e8edf8);--mut:light-dark(#5d6b88,#9aa7c4);--line:light-dark(#dfe5f1,#1e2b4f);--navy:#071a4a;--navy2:#0d2a6b;--gold:#c9a24a;--gold2:#f0d386;--ok:#1f8a5b;--bad:#c2410c;--warn:#b7791f;--soft:light-dark(#eef2fa,#13204a)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070d1f);--card:light-dark(#fff,#0e1834);--ink:light-dark(#0b1633,#e8edf8);--mut:light-dark(#5d6b88,#9aa7c4);--line:light-dark(#dfe5f1,#1e2b4f);--navy:#07142a;--navy2:#0b2a5c;--gold:#c9a24a;--gold2:#f0d386;--ok:#1f8a5b;--bad:#c2410c;--warn:#b7791f;--soft:light-dark(#eef2fa,#13204a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,7 +79,7 @@ dialog::backdrop{background:#020818b0}
 .note{font-size:12px;color:var(--mut);border-left:3px solid var(--gold);padding:4px 10px;margin:10px 0}
 .empty{text-align:center;padding:30px 10px;color:var(--mut)}
 .scroll{overflow-x:auto}
-.hhero{background:radial-gradient(1200px 400px at 85% -10%,#2a4ea8 0%,transparent 60%),linear-gradient(135deg,#0d2a6b,#071a4a 70%);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;position:relative;overflow:hidden}
+.hhero{background:radial-gradient(1200px 400px at 85% -10%,#2a4ea8 0%,transparent 60%),linear-gradient(135deg,#0d2a6b,#07142a 70%);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;position:relative;overflow:hidden}
 .hhero h2{font:800 clamp(24px,3.2vw,36px)/1.1 Montserrat;margin:0 0 4px;color:#fff}.hhero .sub{color:#b8c6e6;font-size:14px}
 .hbig{font:700 clamp(30px,4.6vw,50px)/1.05 Inter;font-variant-numeric:tabular-nums;margin:14px 0 2px;white-space:nowrap}
 .hask{display:flex;gap:8px;margin-top:16px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:6px}.hask input{background:transparent;border:0;color:#fff}.hask input::placeholder{color:#c8d3ee}
@@ -102,17 +102,17 @@ dialog::backdrop{background:#020818b0}
 .veil360{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(220px,50%);border-radius:12px;opacity:0;animation:fadein 1s .3s forwards;z-index:2}
 /* ---------- Home viva ---------- */
 .jx{position:relative;overflow:hidden;border-radius:28px;min-height:440px;color:#fff;isolation:isolate;
- background:linear-gradient(160deg,#1b0f4d 0%,#3a1c86 30%,#c2477a 62%,#f39a5b 82%,#f7d07a 100%)}
+ background:linear-gradient(160deg,#07142a 0%,#0b2a5c 30%,#1565d8 62%,#d4a64a 82%,#f7d07a 100%)}
 .jx-sky{position:absolute;inset:-20%;z-index:-2;filter:blur(40px);opacity:.75;
- background:radial-gradient(28% 30% at 20% 25%,#23c9c9 0,transparent 70%),radial-gradient(30% 32% at 80% 20%,#7b5cff 0,transparent 70%),radial-gradient(25% 25% at 65% 75%,#ff6fa5 0,transparent 70%)}
+ background:radial-gradient(28% 30% at 20% 25%,#3d8bff 0,transparent 70%),radial-gradient(30% 32% at 80% 20%,#9fb3d1 0,transparent 70%),radial-gradient(25% 25% at 65% 75%,#c9a24a 0,transparent 70%)}
 .jx-arch{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;opacity:.8;z-index:-1;transition:transform .25s ease-out}
 .jx-core{position:relative;display:grid;justify-items:center;text-align:center;gap:10px;padding:clamp(22px,4vw,40px) clamp(14px,3vw,30px) clamp(60px,9vw,110px)}
 .jx h2{font:800 clamp(24px,3.6vw,40px)/1.08 Montserrat;margin:6px 0 0;color:#fff;text-shadow:0 2px 18px #0004}
 .jx-say{min-height:44px;max-width:620px;font-size:clamp(14px,1.6vw,17px);color:#fff;opacity:.95;margin:0}
 .jx-say .cur{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 .jx .hask{width:min(640px,100%);background:#ffffff26;border-color:#ffffff55;backdrop-filter:blur(8px)}
-.jx .chips{justify-content:center}.jx .chip{background:#1b0f4d66;border-color:#ffffff66;backdrop-filter:blur(6px)}
-.jx .chip:hover{background:#fff;color:#3a1c86}
+.jx .chips{justify-content:center}.jx .chip{background:#07142a66;border-color:#ffffff66;backdrop-filter:blur(6px)}
+.jx .chip:hover{background:#fff;color:#0b2a5c}
 .jorb{width:132px;height:132px;border:0;padding:0;background:none;cursor:pointer;position:relative;border-radius:50%;touch-action:manipulation}
 .jorb svg{width:100%;height:100%;overflow:visible}
 .jorb .ring{transform-origin:66px 66px;animation:spin 14s linear infinite}.jorb .ring2{transform-origin:66px 66px;animation:spin 22s linear infinite reverse}
@@ -122,10 +122,10 @@ dialog::backdrop{background:#020818b0}
 .jorb-tag{font:800 11px Montserrat;letter-spacing:.18em;background:#ffffff26;border:1px solid #ffffff55;border-radius:20px;padding:4px 10px}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(1.08);opacity:.85}}
 @keyframes pop{30%{transform:scale(1.15)}60%{transform:scale(.95)}}@keyframes blink{50%{opacity:0}}
-.jveil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 60%,#140a3a 0,#05030f 75%);transition:opacity 1.1s ease,visibility 1.1s;cursor:pointer}
+.jveil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 60%,#0b2a5c 0,#02060f 75%);transition:opacity 1.1s ease,visibility 1.1s;cursor:pointer}
 .jveil.off{opacity:0;visibility:hidden}
-.jveil .spark1{width:14px;height:14px;border-radius:50%;background:#f7d07a;box-shadow:0 0 30px 10px #f7d07a88,0 0 90px 30px #c2477a55;margin:0 auto 22px;animation:breathe 2s ease-in-out infinite}
-.jveil p{margin:6px 0;color:#d9d2ff;font-size:15px;opacity:0;animation:fadein .9s forwards}
+.jveil .spark1{width:14px;height:14px;border-radius:50%;background:#f7d07a;box-shadow:0 0 30px 10px #f7d07a88,0 0 90px 30px #1565d855;margin:0 auto 22px;animation:breathe 2s ease-in-out infinite}
+.jveil p{margin:6px 0;color:#d6deea;font-size:15px;opacity:0;animation:fadein .9s forwards}
 .jveil p:nth-of-type(2){animation-delay:1.1s}.jveil .go{animation-delay:2.2s;opacity:0;animation:fadein .9s 2.2s forwards}
 .jveil .go{margin-top:16px;display:inline-block;border:1px solid #f7d07a;color:#f7d07a;border-radius:24px;padding:9px 20px;font:700 13px Montserrat;letter-spacing:.08em}
 .jveil svg{position:absolute;bottom:0;left:0;width:100%;height:55%;opacity:.35}
@@ -138,7 +138,7 @@ dialog::backdrop{background:#020818b0}
 .mi b{display:block;font-size:14px}.mi span.small{color:var(--mut)}
 .ritmo{display:grid;justify-items:center;gap:6px;text-align:center}
 .ritmo svg{width:150px;height:150px}.ritmo .n{font:800 34px Montserrat}
-.cofre{position:relative;overflow:hidden;display:grid;gap:8px;background:linear-gradient(140deg,#0d2a6b,#071a4a);color:#fff;border:0}
+.cofre{position:relative;overflow:hidden;display:grid;gap:8px;background:linear-gradient(140deg,#0d2a6b,#07142a);color:#fff;border:0}
 .cofre h2{color:#fff}.cofre .val{font:700 clamp(26px,3.4vw,36px) Inter;font-variant-numeric:tabular-nums;filter:blur(14px);transition:filter .5s;user-select:none}
 .cofre.open .val{filter:none}.cofre .spark{height:80px;filter:blur(8px);transition:filter .5s}.cofre.open .spark{filter:none}
 .cofre{align-content:start}.cofre .btn{justify-self:start;margin-top:auto}
@@ -267,7 +267,7 @@ function pixPayload(chave,nome,cidade,valor,txid){const f=(id,v)=>id+String(v.le
 
 /* ---------- diálogo e avisos ---------- */
 const dlg=$('#dlg');
-function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#071a4a;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:0 8px 20px #0006;max-width:90vw';document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#07142a;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:0 8px 20px #0006;max-width:90vw';document.body.append(t);setTimeout(()=>t.remove(),3200)}
 function modal(title,html,actions){$('#dlgt').textContent=title;$('#dlgb').innerHTML=html;const a=$('#dlga');a.innerHTML='';(actions||[{l:'Fechar'}]).forEach(x=>{const b=document.createElement('button');b.className='btn '+(x.c||'l');b.textContent=x.l;b.type=x.submit?'submit':'button';b.onclick=ev=>{if(x.fn){const keep=x.fn(ev);if(keep===false)return}dlg.close()};a.append(b)});dlg.showModal()}
 function ask(msg,fn){modal('Confirmar',`<p>${esc(msg)}</p>`,[{l:'Cancelar'},{l:'Confirmar',c:'r',fn}])}
 function form(title,fields,obj,onSave){const h=fields.map(f=>{const v=obj[f.k]??f.d??'';const id='f_'+f.k;if(f.t==='select')return`<label>${esc(f.l)}<select id="${id}">${f.o.map(o=>`<option ${o==v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;if(f.t==='area')return`<label>${esc(f.l)}<textarea id="${id}" rows="3">${esc(v)}</textarea></label>`;return`<label>${esc(f.l)}<input id="${id}" type="${f.t||'text'}" ${f.t==='number'?'step="0.01" inputmode="decimal"':''} value="${esc(v)}" ${f.ph?`placeholder="${esc(f.ph)}"`:''}></label>`}).join('');
@@ -331,11 +331,11 @@ V.home=()=>{const d=D(),t=today(),e=E();const ab=L=>L.filter(x=>x.status==='aber
   const AL=[];vr.length&&AL.push(['var(--bad)',`${vr.length} título(s) a receber vencido(s) · ${money(sum(vr))}`,'Cobrar agora','#cobranca']);vp.length&&AL.push(['var(--bad)',`${vp.length} conta(s) a pagar vencida(s) · ${money(sum(vp))}`,'Ver contas','#pagar']);hp.length&&AL.push(['var(--warn)',`${hp.length} conta(s) vencem hoje · ${money(sum(hp))}`,'Pagar hoje','#pagar']);conc&&AL.push(['var(--warn)',`${conc} linha(s) do extrato sem conciliar`,'Conciliar','#conciliacao']);compA&&AL.push(['var(--navy2)',`${compA} compra(s) aguardando aprovação`,'Aprovar','#compras']);despP&&AL.push(['var(--navy2)',`${despP} despesa(s) pendente(s)`,'Revisar','#despesas']);restrN&&AL.push(['var(--bad)',`${restrN} cadastro(s) com restrição (simulado)`,'Ver cadastros','#cadastros']);!S.cfg.pin&&AL.push(['var(--warn)','Acesso sem PIN: proteja os dados sigilosos','Criar PIN','#seguranca']);!fechado&&new Date().getDate()>=25&&AL.push(['var(--navy2)','Fim de mês: prepare o fechamento contábil','Fechar mês','#contabil']);
   const prox=[...ab(d.receber).map(x=>['r',x]),...ab(d.pagar).map(x=>['p',x])].filter(([,x])=>x.venc>=t&&x.venc<=addD(t,7)).sort((a,b)=>a[1].venc.localeCompare(b[1].venc)).slice(0,8);
   const br=(S.cfg.brief||{})[S.cur+t];
-  const tasks=[];vr.length&&tasks.push(['#e0457b',vr.length,'Cobrar quem está em atraso',vr.length+' título(s) esperando um lembrete','#cobranca']);hp.length&&tasks.push(['#f39a5b',hp.length,'Pagar o que vence hoje',hp.length+' conta(s) para hoje','#pagar']);vp.length&&tasks.push(['#c2410c',vp.length,'Regularizar contas vencidas',vp.length+' conta(s) passaram do prazo','#pagar']);conc&&tasks.push(['#23a3c9',conc,'Conciliar o extrato',conc+' linha(s) sem par','#conciliacao']);compA&&tasks.push(['#7b5cff',compA,'Aprovar compras',compA+' pedido(s) aguardando você','#compras']);despP&&tasks.push(['#7b5cff',despP,'Revisar despesas',despP+' despesa(s) pendente(s)','#despesas']);!S.cfg.pin&&tasks.push(['#b7791f','!','Proteger com PIN','seus dados merecem um cadeado','#seguranca']);
-  const ritmo=Math.max(5,Math.min(100,100-vr.length*8-vp.length*10-hp.length*3-conc*2-compA*2-despP*2-(S.cfg.pin?0:8)-(resM<0?10:0)));const rc=ritmo>=75?'#1f8a5b':ritmo>=45?'#f39a5b':'#e0457b';const circ=2*Math.PI*62;
+  const tasks=[];vr.length&&tasks.push(['#c2410c',vr.length,'Cobrar quem está em atraso',vr.length+' título(s) esperando um lembrete','#cobranca']);hp.length&&tasks.push(['#d4a64a',hp.length,'Pagar o que vence hoje',hp.length+' conta(s) para hoje','#pagar']);vp.length&&tasks.push(['#c2410c',vp.length,'Regularizar contas vencidas',vp.length+' conta(s) passaram do prazo','#pagar']);conc&&tasks.push(['#23a3c9',conc,'Conciliar o extrato',conc+' linha(s) sem par','#conciliacao']);compA&&tasks.push(['#9fb3d1',compA,'Aprovar compras',compA+' pedido(s) aguardando você','#compras']);despP&&tasks.push(['#9fb3d1',despP,'Revisar despesas',despP+' despesa(s) pendente(s)','#despesas']);!S.cfg.pin&&tasks.push(['#b7791f','!','Proteger com PIN','seus dados merecem um cadeado','#seguranca']);
+  const ritmo=Math.max(5,Math.min(100,100-vr.length*8-vp.length*10-hp.length*3-conc*2-compA*2-despP*2-(S.cfg.pin?0:8)-(resM<0?10:0)));const rc=ritmo>=75?'#1f8a5b':ritmo>=45?'#d4a64a':'#c2410c';const circ=2*Math.PI*62;
   const rl=ritmo>=75?'Em ótimo ritmo':ritmo>=45?'Dá para melhorar hoje':'Vamos virar esse jogo';
   const ARCH=(op)=>`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="aw${op}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><path d="M-20 300 Q 600 -60 1220 300 Z" fill="#ffffff14"/>${[0,1,2,3,4,5,6].map(i=>{const x=60+i*160;return `<path d="M${x} 300 L${x} 210 Q${x+70} 60 ${x+140} 210 L${x+140} 300 L${x+120} 300 L${x+120} 215 Q${x+70} 100 ${x+20} 215 L${x+20} 300 Z" fill="url(#aw${op})" opacity="${.35+((i%3)*.15)}"/>`}).join('')}<rect x="0" y="292" width="1200" height="8" fill="#ffffff55"/><path d="M0 300 h1200" stroke="#fff" stroke-opacity=".6"/></svg>`;
-  const ORB=`<svg viewBox="0 0 132 132"><defs><radialGradient id="og" cx="40%" cy="35%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#f7d07a"/><stop offset="1" stop-color="#c2477a"/></radialGradient></defs><circle class="glow" cx="66" cy="66" r="62" fill="#f7d07a" opacity=".25"/><g class="ring"><ellipse cx="66" cy="66" rx="62" ry="22" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 10"/></g><g class="ring2"><ellipse cx="66" cy="66" rx="24" ry="62" fill="none" stroke="#23c9c9" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9"/></g><circle cx="66" cy="66" r="40" fill="url(#og)"/><g id="jeyes"><ellipse cx="54" cy="62" rx="5" ry="7" fill="#1b0f4d"/><ellipse cx="78" cy="62" rx="5" ry="7" fill="#1b0f4d"/></g><path id="jmouth" d="M54 79 Q66 88 78 79" fill="none" stroke="#1b0f4d" stroke-width="3" stroke-linecap="round"/><text x="66" y="128" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9" fill="#fff" letter-spacing="2">IS11</text></svg>`;
+  const ORB=`<svg viewBox="0 0 132 132"><defs><radialGradient id="og" cx="40%" cy="35%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#f7d07a"/><stop offset="1" stop-color="#1565d8"/></radialGradient></defs><circle class="glow" cx="66" cy="66" r="62" fill="#f7d07a" opacity=".25"/><g class="ring"><ellipse cx="66" cy="66" rx="62" ry="22" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 10"/></g><g class="ring2"><ellipse cx="66" cy="66" rx="24" ry="62" fill="none" stroke="#3d8bff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9"/></g><circle cx="66" cy="66" r="40" fill="url(#og)"/><g id="jeyes"><ellipse cx="54" cy="62" rx="5" ry="7" fill="#07142a"/><ellipse cx="78" cy="62" rx="5" ry="7" fill="#07142a"/></g><path id="jmouth" d="M54 79 Q66 88 78 79" fill="none" stroke="#07142a" stroke-width="3" stroke-linecap="round"/><text x="66" y="128" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9" fill="#fff" letter-spacing="2">IS11</text></svg>`;
   const seen=(()=>{try{return sessionStorage.getItem('efin_veil')==='1'}catch(_){return window.__efinVeil}})();
   $('#view').innerHTML=`<section class="jx" id="jx"><div class="jx-sky"></div><div class="jx-arch" id="jxa">${ARCH(1)}</div>
   <div class="jx-core"><span class="jorb-tag">IA JACQUE</span><button class="jorb" id="jorb" aria-label="Falar com a Jacque">${ORB}</button>
