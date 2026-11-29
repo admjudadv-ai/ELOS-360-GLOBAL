@@ -1,0 +1,38 @@
+{
+ "name": "ELOS FINANCE IS11",
+ "short_name": "ELOS FINANCE",
+ "description": "Contábil, faturamento e financeiro com a IA Jacque · Grupo ELOS 360 GLOBAL",
+ "id": "/apps/elos-finance-is11-1e2de48264.html",
+ "start_url": "/apps/elos-finance-is11-1e2de48264.html",
+ "scope": "/apps/",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "pt-BR",
+ "background_color": "#071a4a",
+ "theme_color": "#071a4a",
+ "categories": [
+  "business",
+  "finance",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

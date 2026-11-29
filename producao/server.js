@@ -1277,9 +1277,20 @@ app.use(async (req, res, next) => {
         if (!/^\/(apps|docs|programas)(\/|$)/i.test(filePath)) return next();
     req.user = await currentUser(req);
     res.set('Cache-Control', 'private, no-store');
+    /* aplicativos privados (ELOS FINANCE, ELOS PREV): sem login da coordenação, mostra a tela de entrada da Elos */
+    if (!req.user?.isOwner && /^\/apps\//i.test(filePath) && /\.html$/i.test(filePath) && req.method === 'GET') return res.status(req.user ? 403 : 401).type('html').send(APP_LOGIN(!!req.user));
     onlyOwner(req, res, next);
   } catch (err) { next(err); }
 });
+/* atalhos dos aplicativos da Elos (abrem só com o login da coordenação) */
+const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html' };
+app.get('/:app(finance|prev|prev-africa)', (req, res) => res.set('Cache-Control', 'private, no-store').redirect(302, ELOS_APPS[req.params.app]));
+function APP_LOGIN(logged) {
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Elos 360° Global · acesso restrito</title><script src="/elos-shim.js"></script>' +
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#07142a,#0d2a6b);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:20px}img{width:min(320px,80vw);border-radius:14px;box-shadow:0 10px 30px #0006}button{margin-top:18px;border:0;border-radius:12px;padding:12px 22px;background:linear-gradient(135deg,#f0d386,#c9a24a);color:#06123a;font:700 15px system-ui;cursor:pointer}p{color:#c8d3ee;max-width:420px}</style></head><body><div>' +
+    '<img src="/logo-elos360.jpg" alt="ELOS 360 GLOBAL"><h1 style="font-size:20px;margin:18px 0 6px">Acesso restrito</h1><p>' + (logged ? 'Esta conta não tem acesso a este aplicativo. Entre com o login da coordenação.' : 'Aplicativo exclusivo da coordenação da Elos 360° Global. Entre com o seu e-mail e senha da Elos.') + '</p>' +
+    '<button onclick="window.elosLogin&&window.elosLogin()">Entrar</button></div><script>setTimeout(function(){window.elosLogin&&window.elosLogin()},400)</script></body></html>';
+}
 app.get('/sistema', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 /* documentos enviados por link (apresentações, propostas): fora de buscadores e sem listagem — só abre quem recebe o link */
 app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /docs/\nDisallow: /apps/\nDisallow: /sistema\nDisallow: /api/\n'));
