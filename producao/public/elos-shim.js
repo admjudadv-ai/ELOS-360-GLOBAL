@@ -97,6 +97,15 @@
       } catch (e) { return Promise.reject(e); }
     }
   };
+  /* conectores no servidor próprio: por enquanto o ELOS Bancos (Mercado Pago, Asaas, C6), só para a coordenação */
+  var MCP = {
+    servers: ['ELOS Bancos'],
+    callTool: function (server, tool, args) {
+      if (server !== 'ELOS Bancos') return Promise.reject(new Error('Conector indisponível no servidor próprio: ' + server));
+      return api('POST', '/api/bancos/' + encodeURIComponent(tool), args || {});
+    }
+  };
+  window.elosBancos = function (tool, args) { return MCP.callTool('ELOS Bancos', tool, args); };
   window.claude = {
     use: function (name) {
       return meP.then(function () {
@@ -104,6 +113,7 @@
         if (name === 'user') return ME.id ? USER : null;
         if (name === 'sample') return ME.ai ? SAMPLE : null;
         if (name === 'downloads') return DOWNLOADS;
+        if (name === 'mcp') return ME.isOwner ? MCP : null;
         return null;
       });
     }

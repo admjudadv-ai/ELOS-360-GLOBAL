@@ -1255,6 +1255,7 @@ app.get('/api/admin/seguranca', onlyOwner, async (req, res) => { try { res.json(
 app.post('/api/admin/seguranca/varrer', onlyOwner, async (req, res) => { if (limited('varrer:' + req.user.id, 6, 36e5)) return res.status(429).json({ error: 'Aguarde para varrer de novo.' }); try { res.json(await VARREDURA.run('pedida pela coordenação')); } catch (e) { res.status(500).json({ error: 'falha na varredura' }); } });
 
 require('./dossie')(app, { pool, audit, limited, ownerEmails: OWNER_EMAILS });
+require('./bancos')(app, { onlyOwner, audit, limited });
 app.use('/api', (req, res) => res.status(404).json({ error: 'não encontrado' }));
 
 /* sistema Elos */
@@ -1293,10 +1294,10 @@ app.use(async (req, res, next) => {
   } catch (err) { next(err); }
 });
 /* atalhos dos aplicativos da Elos (abrem só com o login da coordenação) */
-const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html' };
+const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', 'africa-finance': '/apps/elos-africa-finance-is11-7c41e9a2d5.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html' };
 /* acesso fechado: só a coordenação (login da proprietária). ELOS_APPS_LOCK=1 no Render fecha para todos, inclusive a coordenação. */
 const APPS_LOCK = process.env.ELOS_APPS_LOCK === '1';
-app.get('/:app(finance|prev|prev-africa)', async (req, res, next) => {
+app.get('/:app(finance|africa-finance|prev|prev-africa)', async (req, res, next) => {
   try {
     const u = await currentUser(req);
     res.set('Cache-Control', 'private, no-store');

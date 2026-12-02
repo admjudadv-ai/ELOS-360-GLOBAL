@@ -1,0 +1,38 @@
+{
+ "name": "ELOS ÁFRICA FINANCE IS11",
+ "short_name": "ELOS ÁFRICA FINANCE",
+ "description": "Contábil, faturamento e financeiro com a IA Jacque · Grupo ELOS 360 GLOBAL",
+ "id": "/apps/elos-africa-finance-is11-7c41e9a2d5.html",
+ "start_url": "/apps/elos-africa-finance-is11-7c41e9a2d5.html",
+ "scope": "/apps/",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "pt-BR",
+ "background_color": "#07142a",
+ "theme_color": "#07142a",
+ "categories": [
+  "business",
+  "finance",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
