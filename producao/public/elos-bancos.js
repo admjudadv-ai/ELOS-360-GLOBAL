@@ -17,6 +17,7 @@
   var lista = function (x) { return Array.isArray(x) ? x : (x && (x.cobrancas || x.itens || x.resultados || x.data)) || []; };
 
   var CSS = '#ebk-b{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9990;border:0;border-radius:999px;padding:10px 16px;background:#009ee3;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 6px 20px #0004;cursor:pointer}' +
+    '@media(max-width:900px){#ebk-b{bottom:calc(78px + env(safe-area-inset-bottom,0px));padding:9px 13px;font-size:12px}}' +
     '#ebk{position:fixed;inset:0;z-index:9995;background:#07142acc;display:none;align-items:stretch;justify-content:flex-end}#ebk.on{display:flex}' +
     '#ebk .p{background:#fff;color:#0b1f3a;width:min(560px,100%);height:100%;overflow:auto;padding:18px;font:14px/1.45 system-ui,sans-serif;box-sizing:border-box}' +
     '#ebk h2{margin:0 0 4px;font-size:19px}#ebk h3{margin:18px 0 8px;font-size:15px}#ebk .mut{color:#5b6b82;font-size:12.5px}' +
