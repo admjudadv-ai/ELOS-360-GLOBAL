@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a0b3d">
+<title>ELOS Mulheres Empreendedoras Global · IA HELENA</title>
+<link rel="manifest" href="/mulheres.webmanifest">
+<link rel="icon" href="/mulheres/simbolo.jpg">
+<link rel="apple-touch-icon" href="/mulheres/simbolo.jpg">
+<script src="/elos-shim.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0d0626;--bg2:#160a3a;--card:#1d1047;--card2:#26145c;--line:#3a2478;
+  --ink:#f6f1ff;--mut:#b9abe0;--gold:#f1c45c;--gold2:#c9932f;--pink:#e83e9f;--violet:#9b4dff;
+  --ok:#3fd69a;--warn:#ffb648;--bad:#ff6b8a;
+  --f-d:"Montserrat",system-ui,sans-serif;--f-b:"Inter",system-ui,sans-serif;--f-s:"Cinzel",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-b)}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 85% -10%,#4b1d8f55,transparent 60%),radial-gradient(900px 500px at -10% 110%,#e83e9f22,transparent 60%),var(--bg)}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+/* menu lateral */
+.side{background:linear-gradient(180deg,#140838,#0d0626);border-right:1px solid var(--line);padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));position:sticky;top:0;height:100vh;overflow:auto}
+@media(max-width:900px){.side{position:fixed;inset:0 auto 0 0;width:280px;z-index:50;transform:translateX(-105%);transition:transform .25s}.side.open{transform:none;box-shadow:0 0 0 100vmax #0009}}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px var(--gold2),0 6px 18px #0008}
+.brand b{display:block;font-family:var(--f-s);font-size:20px;letter-spacing:.06em;background:linear-gradient(180deg,#ffe7a3,#c9932f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+#nav .sec{font:700 10.5px var(--f-d);letter-spacing:.16em;color:var(--gold);margin:14px 8px 6px}
+#nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+#nav a i{font-style:normal;width:22px;text-align:center}
+#nav a:hover{background:#ffffff0d}
+#nav a.on{background:linear-gradient(90deg,#9b4dff55,#e83e9f22);box-shadow:inset 3px 0 0 var(--gold)}
+.lang{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.lang button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--gold);color:#1a0b3d;border-color:var(--gold);font-weight:700}
+/* topo */
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0d0626cc;backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.top .menu{display:none;border:0;background:var(--card);border-radius:10px;padding:8px 11px;cursor:pointer}
+@media(max-width:900px){.top .menu{display:block}}
+.top h2{font-size:17px;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;background:#ffffff12;color:var(--mut)}
+.pill.ok{background:#3fd69a22;color:var(--ok)}.pill.warn{background:#ffb64822;color:var(--warn)}.pill.bad{background:#ff6b8a22;color:var(--bad)}.pill.g{background:#f1c45c22;color:var(--gold)}
+main{padding:20px 18px 120px;max-width:1240px;width:100%;margin:0 auto}
+/* blocos */
+.card{background:linear-gradient(180deg,var(--card),#170c3d);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mut{color:var(--mut)}.small{font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ffe08a,#c9932f);color:#1a0b3d;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn.v{background:linear-gradient(135deg,#b06bff,#e83e9f);color:#fff}
+.btn.l{background:#ffffff10;color:var(--ink);border:1px solid var(--line)}
+.btn.s{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:grid;gap:4px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select,textarea{background:#0d0626;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 11px var(--f-d);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.tw{overflow-x:auto}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+.kpi b{display:block;font:800 30px var(--f-d);background:linear-gradient(180deg,#ffe7a3,#c9932f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.bar{height:8px;border-radius:8px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--pink),var(--gold))}
+/* hero */
+.hero{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#1d1047,#120836)}
+.hero .img{aspect-ratio:1672/941;width:100%;background:#1a0b3d center/cover no-repeat;transition:background-image .6s}
+.hero .in{padding:18px 22px 22px;display:grid;gap:10px;justify-items:start}
+.hero h1{font-family:var(--f-s);font-size:clamp(24px,3.6vw,38px);letter-spacing:.04em;line-height:1.1}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#ffe7a3,#c9932f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.dots i.on{background:var(--gold)}
+.g5{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.reveal{opacity:0;transform:translateY(10px);animation:rv .6s ease forwards}
+@keyframes rv{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+.step{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit}
+.step .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 15px var(--f-d);background:linear-gradient(135deg,#9b4dff,#e83e9f);color:#fff;box-shadow:0 6px 16px #9b4dff55}
+.step:hover .n{box-shadow:0 0 0 2px var(--gold),0 6px 16px #9b4dff55}
+/* HELENA */
+.h-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pink),0 0 18px #e83e9f88;flex:none}
+.h-ava.big{width:84px;height:84px}
+.pulse{animation:pl 2.6s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 2px var(--gold),0 0 30px #e83e9fcc}}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow:auto;padding:4px 2px}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,#9b4dff,#c03bb0);color:#fff;border-bottom-right-radius:4px}
+.msg.h{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg img{max-width:220px;border-radius:10px;display:block;margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:999px;padding:8px 16px 8px 8px;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#2a1263,#4b1d8f);color:#fff;font:700 14px var(--f-d);box-shadow:0 10px 30px #0009;cursor:pointer}
+.fab img{width:40px;height:40px;border-radius:50%}
+.modal{position:fixed;inset:0;background:#05021acc;z-index:60;display:grid;place-items:center;padding:14px}
+.modal>div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(640px,100%);max-height:92vh;overflow:auto}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#2a1263;border:1px solid var(--gold2);padding:10px 16px;border-radius:12px;z-index:70;box-shadow:0 10px 30px #0009;max-width:92vw}
+.prod{display:grid;gap:8px}
+.prod .ph{aspect-ratio:4/3;border-radius:12px;background:#0d0626 center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-size:30px}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);text-align:center}
+.hide{display:none!important}
+@media print{.side,.top,.fab,.noprint{display:none!important}.app{display:block}body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc;color:#111}.mut{color:#555}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img src="/mulheres/simbolo.jpg" alt=""><div><b>ELOS</b><small>Mulheres Empreendedoras Global</small></div></div>
+    <nav id="nav"></nav>
+    <div class="lang" id="lang"></div>
+    <p class="small mut" style="margin-top:14px">Grupo ELOS 360 GLOBAL</p>
+  </aside>
+  <div>
+    <div class="top"><button class="menu" id="menuBtn" aria-label="Menu">☰</button><h2 id="ttl">Início</h2><span id="sync" class="pill">…</span></div>
+    <main id="view"></main>
+  </div>
+</div>
+<button class="fab noprint" id="fab"><img src="/mulheres/helena.jpg" alt="">HELENA</button>
+<input type="file" id="pickImg" accept="image/*" capture="environment" hidden>
+<input type="file" id="pickGal" accept="image/*" hidden>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>new Date().toISOString().slice(0,10);
+const fmtD=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'—';
+const money=(v,c)=>{try{return Number(v||0).toLocaleString(LOC(),{style:'currency',currency:c||S.cfg.moeda||'BRL'})}catch(e){return (c||'')+' '+Number(v||0).toFixed(2)}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3200)}
+
+/* ---------------- idiomas ---------------- */
+const LANGS={pt:'Português',en:'English',es:'Español',fr:'Français'};
+const LOC=()=>({pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR'}[S.cfg.lang]||'pt-BR');
+const T={
+ 'Início':['Home','Inicio','Accueil'],'HELENA':['HELENA','HELENA','HELENA'],'Participantes':['Participants','Participantes','Participantes'],
+ 'Diagnóstico':['Diagnosis','Diagnóstico','Diagnostic'],'Plano de negócios':['Business plan','Plan de negocios','Plan d’affaires'],
+ 'Academia':['Academy','Academia','Académie'],'Finanças':['Finance','Finanzas','Finances'],'Jurídico':['Legal','Jurídico','Juridique'],
+ 'Marketplace':['Marketplace','Marketplace','Marketplace'],'Mundo':['World','Mundo','Monde'],'Piloto 90 dias':['90-day pilot','Piloto 90 días','Pilote 90 jours'],
+ 'Documentos':['Documents','Documentos','Documents'],'JORNADA':['JOURNEY','RECORRIDO','PARCOURS'],'GESTÃO':['MANAGEMENT','GESTIÓN','GESTION'],'COMANDO':['COMMAND','MANDO','COMMANDE'],
+ 'Conversar com a HELENA':['Talk to HELENA','Hablar con HELENA','Parler à HELENA'],'Da primeira renda ao mercado global':['From first income to the global market','De los primeros ingresos al mercado global','Du premier revenu au marché mondial'],
+ 'Nova participante':['New participant','Nueva participante','Nouvelle participante'],'Salvar':['Save','Guardar','Enregistrer'],'Cancelar':['Cancel','Cancelar','Annuler'],
+ 'Enviar':['Send','Enviar','Envoyer'],'Tirar foto':['Take photo','Tomar foto','Prendre une photo'],'Galeria':['Gallery','Galería','Galerie']
+};
+const tx=s=>{if(S.cfg.lang==='pt')return s;const i={en:0,es:1,fr:2}[S.cfg.lang];return (T[s]&&T[s][i])||s};
+
+/* ---------------- dados ---------------- */
+const KEY='elos_mulheres_v1';
+const NEW=()=>({cfg:{lang:'pt',moeda:'BRL'},parts:[],prods:[],rede:[],jur:[],fin:[],chat:[],piloto:{},log:[]});
+let S=NEW();try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=Object.assign(NEW(),l)}catch(e){}
+let DB=null,SAMPLE=null,OWNER=false,saveT=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(async()=>{if(!DB)return;try{await DB.collection('mulheres').doc('estado').set(S);setSync('ok')}catch(e){setSync('local')}},700)}
+function setSync(k){const el=$('#sync');el.className='pill '+(k==='ok'?'ok':k==='local'?'warn':'');el.textContent=k==='ok'?'● servidor Elos':k==='local'?'● salvo neste aparelho':'…'}
+function log(t){S.log.unshift({t,d:new Date().toISOString()});S.log=S.log.slice(0,200)}
+const P=id=>S.parts.find(p=>p.id===id);
+const partOpts=(sel,blank)=>(blank?'<option value="">— geral —</option>':'')+S.parts.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.nome)}</option>`).join('');
+
+/* ---------------- conteúdo da Academia ---------------- */
+const TRILHAS=[
+ {id:'gestao',i:'📊',n:'Gestão do negócio',a:['Do sonho ao negócio: missão, cliente e proposta de valor','Organização da rotina, estoque e produção','Indicadores simples: vendas, ticket médio e margem','Planejamento do mês e metas alcançáveis']},
+ {id:'fin',i:'💰',n:'Finanças e precificação',a:['Separar dinheiro da casa e do negócio','Custo, despesa e preço justo','Fluxo de caixa semanal','Reserva, crédito consciente e investimento']},
+ {id:'vendas',i:'📣',n:'Vendas e marketing digital',a:['Quem compra de mim e por quê','Instagram, WhatsApp e vitrine online','Atendimento que fideliza','Parcerias, feiras e eventos']},
+ {id:'formal',i:'⚖️',n:'Formalização, direitos e previdência',a:['Formalizar o negócio no seu país','Contratos simples e notas fiscais','Previdência da empreendedora','Direitos da mulher e rede de proteção']},
+ {id:'mundo',i:'🌍',n:'Internacionalização',a:['Meu produto está pronto para outro país?','Logística, câmbio e documentação','Feiras internacionais e rodadas de negócio','Parceiras locais e representação']}
+];
+const NIVEIS=['Ideia','Começando (até 1 ano)','Em crescimento','Consolidada','Grupo empresarial / multinacional'];
+const SEGS=['Alimentação','Moda e confecção','Beleza e bem-estar','Artesanato','Serviços','Comércio','Tecnologia','Indústria','Agro','Saúde','Educação','Outro'];
+const FASES=[['d1','Dias 1–15','Requisitos, protótipo navegável, NDA e seleção das participantes'],['d2','Dias 16–45','Identidade e cadastro, HELENA, academia e módulo financeiro'],['d3','Dias 46–75','Piloto ativo com mentorias e conexões de negócio'],['d4','Dias 76–90','Auditoria técnica, avaliação de impacto e plano de expansão']];
+
+/* ---------------- HELENA ---------------- */
+function helenaSys(p){
+ return `Você é a HELENA, inteligência artificial da ELOS Mulheres Empreendedoras Global (Grupo ELOS 360 GLOBAL). Você atende da dona de casa que quer a primeira renda à executiva de multinacional, com autoridade, elegância, acolhimento e objetividade. Responda sempre em ${LANGS[S.cfg.lang]}, em até 12 linhas, com passos práticos e números quando ajudar. Para temas jurídicos ou de saúde, dê orientação inicial e indique um profissional da rede ELOS. Em caso de violência contra a mulher, oriente a buscar ajuda imediata nos canais oficiais do país. Não invente leis, valores ou contatos.`+
+ (p?`\n\nPARTICIPANTE ATUAL: ${JSON.stringify({nome:p.nome,pais:p.pais,segmento:p.seg,nivel:p.nivel,objetivo:p.obj,diagnostico:p.diag&&p.diag.resumo,plano:p.plano&&p.plano.resumo})}`:'');
+}
+async function helena(msgs,opts){if(!SAMPLE)throw Object.assign(new Error('ia'),{code:'not_granted'});return SAMPLE(msgs,opts)}
+async function helenaJSON(prompt,opts){if(!SAMPLE)throw Object.assign(new Error('ia'),{code:'not_granted'});const r=await SAMPLE.json(prompt,opts);return (r&&r.data)||r}
+const iaErr=e=>e&&e.code==='rate_limited'?'A HELENA está com muitas solicitações agora; tente em instantes.':e&&e.code==='not_granted'?'Entre com o login da Elos para conversar com a HELENA.':'A HELENA não conseguiu responder agora. Tente de novo.';
+function prepImg(f){return new Promise(ok=>{try{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b||f),'image/jpeg',.85)};im.onerror=()=>ok(f);im.src=u}catch(e){ok(f)}})}
+function thumb(f,max){return new Promise(ok=>{try{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,(max||480)/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.78))};im.onerror=()=>ok('');im.src=u}catch(e){ok('')}})}
+
+/* ---------------- navegação ---------------- */
+const NAV=[['COMANDO',[['home','✨','Início'],['helena','💬','HELENA'],['parts','👩🏽‍💼','Participantes']]],
+ ['JORNADA',[['diag','🔎','Diagnóstico'],['plano','🧭','Plano de negócios'],['academia','🎓','Academia'],['fin','💰','Finanças'],['jur','⚖️','Jurídico'],['market','🛍️','Marketplace'],['mundo','🌍','Mundo']]],
+ ['GESTÃO',[['piloto','🚀','Piloto 90 dias'],['docs','📁','Documentos']]]];
+const route=()=>(location.hash.slice(1)||'home').split('/')[0];
+const rarg=()=>decodeURIComponent(location.hash.slice(1).split('/')[1]||'');
+function nav(){$('#nav').innerHTML=NAV.map(([s,L])=>`<div class="sec">${esc(tx(s))}</div>`+L.map(([k,i,n])=>`<a href="#${k}" class="${route()===k?'on':''}"><i>${i}</i>${esc(tx(n))}</a>`).join('')).join('');
+ $('#lang').innerHTML=Object.keys(LANGS).map(k=>`<button data-l="${k}" class="${S.cfg.lang===k?'on':''}">${k.toUpperCase()}</button>`).join('');
+ $('#lang').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cfg.lang=b.dataset.l;document.documentElement.lang=LOC();save();render()})}
+const V={};
+function render(){const r=route();nav();const it=NAV.flatMap(x=>x[1]).find(x=>x[0]===r)||NAV[0][1][0];$('#ttl').textContent=tx(it[2]);(V[r]||V.home)();$('#side').classList.remove('open');window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+$('#fab').onclick=()=>{location.hash='#helena'};
+const FOOT='<footer>ELOS Mulheres Empreendedoras Global · IA HELENA · Grupo ELOS 360 GLOBAL · contato@elos360global.com.br · elo360global.com.br</footer>';
+
+/* ---------------- INÍCIO ---------------- */
+V.home=()=>{const n=S.parts.length,diag=S.parts.filter(p=>p.diag).length,conc=S.parts.filter(p=>trilhasOk(p)>0).length;
+ const banners=['/mulheres/banner-1.jpg','/mulheres/banner-2.jpg','/mulheres/banner-3.jpg'];
+ $('#view').innerHTML=`
+ <section class="hero reveal"><div class="img" id="hero" role="img" aria-label="ELOS Mulheres Empreendedoras Global" style="background-image:url(${banners[0]})"></div><div class="in"><div class="dots" id="dots">${banners.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+  <span class="pill g">GRUPO ELOS 360° GLOBAL · ${esc(tx('HELENA'))}</span>
+  <h1>ELOS <em>Mulheres Empreendedoras</em> Global</h1>
+  <p style="margin:0;font-size:16px;color:#e9ddff">${esc(tx('Da primeira renda ao mercado global'))}. Capacitação, autonomia econômica e negócios internacionais, guiados pela inteligência artificial HELENA.</p>
+  <div class="row"><a class="btn v" href="#helena">💬 ${esc(tx('Conversar com a HELENA'))}</a><a class="btn l" href="#parts">👩🏽‍💼 ${esc(tx('Nova participante'))}</a></div>
+ </div></section>
+ <div class="grid g4" style="margin-top:14px">
+  <div class="card kpi reveal" style="animation-delay:.05s"><b>${n}</b><span>participantes</span></div>
+  <div class="card kpi reveal" style="animation-delay:.1s"><b>${diag}</b><span>com diagnóstico da HELENA</span></div>
+  <div class="card kpi reveal" style="animation-delay:.15s"><b>${conc}</b><span>com trilha concluída</span></div>
+  <div class="card kpi reveal" style="animation-delay:.2s"><b>${S.prods.length}</b><span>produtos no marketplace</span></div>
+ </div>
+ <h3 style="margin:22px 0 10px">A jornada da empreendedora</h3>
+ <div class="grid g5">${[['parts','01','Cadastro','Entrada segura, com consentimento e escolha de idioma'],['diag','02','Diagnóstico','A HELENA entende o momento e os objetivos'],['plano','03','Plano','Plano de negócios e metas personalizados'],['academia','04','Academia','Trilhas com certificação em gestão, finanças e vendas'],['fin','05','Finanças','Gestão financeira e previdenciária com ELOS Finance e Prev'],['jur','06','Jurídico','Orientação inicial e encaminhamento a profissionais'],['market','07','Marketplace','Vitrine de produtos e serviços das participantes'],['mundo','08','Mundo','Mentoras, investidoras, feiras e mercados internacionais']].map(([h,nn,t,d],i)=>`<a class="card step reveal" style="animation-delay:${.05*i}s" href="#${h}"><span class="n">${nn}</span><span><b>${t}</b><br><span class="small mut">${d}</span></span></a>`).join('')}</div>
+ <div class="card reveal" style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <img class="h-ava big pulse" src="/mulheres/helena.jpg" alt="HELENA">
+  <div style="flex:1;min-width:240px"><h3>HELENA · a inteligência que conecta oportunidades</h3><p class="mut" style="margin:6px 0 10px">Orientação estratégica, plano de negócios, leitura de fotos de cadernos, notas e produtos, acesso a investidores e internacionalização — no seu idioma e no seu ritmo.</p>
+  <div class="chips">${['Faço doces em casa e quero transformar isso em renda.','Tenho uma confecção e quero exportar.','Preciso de um painel de expansão para três países.'].map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+ </div>${FOOT}`;
+ let bi=0;const hero=$('#hero');const tm=setInterval(()=>{if(!document.body.contains(hero))return clearInterval(tm);bi=(bi+1)%banners.length;hero.style.backgroundImage=`url(${banners[bi]})`;document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===bi))},6000);
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{sessionStorage.setItem('hq',b.dataset.q);location.hash='#helena'});
+};
+
+/* ---------------- HELENA (conversa) ---------------- */
+let pendImg=null;
+V.helena=()=>{const pid=sessionStorage.getItem('hp')||'';
+ $('#view').innerHTML=`<div class="card"><div class="row" style="margin-bottom:10px"><img class="h-ava pulse" src="/mulheres/helena.jpg" alt=""><div><b>HELENA</b><div class="small mut">IA da ELOS · responde em ${esc(LANGS[S.cfg.lang])}</div></div><span class="sp"></span>
+  <label style="min-width:200px">Conversa sobre<select id="hp">${partOpts(pid,true)}</select></label><button class="btn l s" id="hclr">Nova conversa</button></div>
+  <div class="chat" id="chat"></div>
+  <div id="himg" class="small mut" style="margin:8px 0"></div>
+  <div class="row noprint"><textarea id="hq" placeholder="Escreva para a HELENA… (pode enviar foto do caderno de contas, nota, produto ou documento)" style="min-height:56px;flex:1 1 260px"></textarea></div>
+  <div class="row noprint" style="margin-top:8px"><button class="btn l s" id="hcam">📷 ${esc(tx('Tirar foto'))}</button><button class="btn l s" id="hgal">🖼️ ${esc(tx('Galeria'))}</button><span class="sp"></span><button class="btn v" id="hsend">${esc(tx('Enviar'))}</button></div>
+ </div>${FOOT}`;
+ const draw=()=>{const c=$('#chat');c.innerHTML=S.chat.length?S.chat.map(m=>`<div class="msg ${m.r==='u'?'u':'h'}">${m.img?`<img src="${m.img}" alt="">`:''}${esc(m.t)}</div>`).join(''):`<div class="empty">Olá! Eu sou a HELENA. Conte o seu momento: sua ideia, seu negócio ou o seu próximo passo no mundo.</div>`;c.scrollTop=c.scrollHeight};
+ draw();
+ $('#hp').onchange=e=>sessionStorage.setItem('hp',e.target.value);
+ $('#hclr').onclick=()=>{S.chat=[];save();draw()};
+ $('#hcam').onclick=()=>$('#pickImg').click();$('#hgal').onclick=()=>$('#pickGal').click();
+ const onPick=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;pendImg={file:await prepImg(f),th:await thumb(f,360)};$('#himg').innerHTML=`📎 Foto pronta para enviar <button class="btn l s" id="hx">remover</button>`;$('#hx').onclick=()=>{pendImg=null;$('#himg').textContent=''}};
+ $('#pickImg').onchange=onPick;$('#pickGal').onchange=onPick;
+ const send=async()=>{const q=$('#hq').value.trim();if(!q&&!pendImg)return;const img=pendImg;pendImg=null;$('#himg').textContent='';$('#hq').value='';
+  S.chat.push({r:'u',t:q||'(foto)',img:img?img.th:''});draw();
+  const wait={r:'h',t:'HELENA está pensando…'};S.chat.push(wait);draw();$('#hsend').disabled=true;
+  try{const p=P($('#hp').value);const hist=S.chat.filter(m=>m!==wait).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));hist[0]={role:'user',content:helenaSys(p)+'\n\n'+hist[0].content};
+   if(img&&!q)hist[hist.length-1].content='Leia esta foto com atenção e me explique o que você vê e como isso ajuda o meu negócio.';
+   const r=await helena(hist,img?{images:[img.file]}:{});wait.t=(r&&r.text)||'…'}
+  catch(e){wait.t=iaErr(e)}
+  S.chat=S.chat.slice(-60);save();draw();$('#hsend').disabled=false};
+ $('#hsend').onclick=send;$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ const pre=sessionStorage.getItem('hq');if(pre){sessionStorage.removeItem('hq');$('#hq').value=pre;send()}
+};
+
+/* ---------------- PARTICIPANTES ---------------- */
+function partForm(p){p=p||{};return `<div class="form">
+ <label>Nome completo<input name="nome" value="${esc(p.nome)}" required maxlength="120"></label>
+ <label>País<input name="pais" value="${esc(p.pais||'Brasil')}" maxlength="60"></label>
+ <label>Cidade<input name="cidade" value="${esc(p.cidade)}" maxlength="80"></label>
+ <label>Idioma<select name="lang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${p.lang===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>WhatsApp<input name="whats" value="${esc(p.whats)}" inputmode="tel" maxlength="30"></label>
+ <label>E-mail<input name="email" type="email" value="${esc(p.email)}" maxlength="120"></label>
+ <label>Segmento<select name="seg">${SEGS.map(s=>`<option ${p.seg===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label>Momento<select name="nivel">${NIVEIS.map(s=>`<option ${p.nivel===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label style="grid-column:1/-1">Objetivo principal<textarea name="obj" maxlength="600">${esc(p.obj)}</textarea></label>
+ <label style="grid-column:1/-1;display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" name="lgpd" style="width:auto" ${p.lgpd?'checked':''}> Consentimento: a participante autorizou o uso dos dados para a jornada (LGPD)</label>
+ </div>`}
+function modal(html,onOk,okLbl){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><form>${html}<div class="row" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn l" data-x>${tx('Cancelar')}</button>${onOk?`<button class="btn">${okLbl||tx('Salvar')}</button>`:''}</div></form></div>`;document.body.append(m);
+ m.querySelector('[data-x]').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ m.querySelector('form').onsubmit=e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));e.target.querySelectorAll('input[type=checkbox]').forEach(c=>fd[c.name]=c.checked);if(onOk(fd,m)!==false)m.remove()};return m}
+V.parts=()=>{const q=(rarg()||'').toLowerCase();
+ const L=S.parts.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q));
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:12px"><input id="pq" placeholder="Buscar participante, país, segmento…" value="${esc(q)}" style="flex:1 1 240px"><button class="btn v" id="pn">＋ ${tx('Nova participante')}</button></div>
+ ${L.length?`<div class="grid g3">${L.map(p=>`<div class="card"><div class="row"><b style="font-size:16px">${esc(p.nome)}</b><span class="sp"></span>${p.lgpd?'<span class="pill ok">LGPD ✓</span>':'<span class="pill warn">sem consentimento</span>'}</div>
+  <div class="small mut">${esc(p.seg)} · ${esc(p.nivel)} · ${esc(p.cidade?p.cidade+', ':'')}${esc(p.pais)}</div>
+  <p class="small" style="margin:8px 0">${esc((p.obj||'').slice(0,160))}</p>
+  <div class="small mut" style="margin-bottom:6px">Academia: ${trilhasOk(p)}/${TRILHAS.length} trilhas · ${p.diag?'diagnóstico ✓':'sem diagnóstico'} · ${p.plano?'plano ✓':'sem plano'}</div>
+  <div class="row"><a class="btn s v" href="#diag/${p.id}">🔎 Diagnóstico</a><a class="btn s l" href="#plano/${p.id}">🧭 Plano</a><button class="btn s l" data-e="${p.id}">Editar</button>${p.whats?`<a class="btn s l" target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.whats).replace(/\D/g,''))}">WhatsApp</a>`:''}</div></div>`).join('')}</div>`:`<div class="empty">Nenhuma participante ainda. Toque em “${tx('Nova participante')}” para começar o piloto.</div>`}${FOOT}`;
+ $('#pq').oninput=e=>{clearTimeout(window.__pq);window.__pq=setTimeout(()=>{location.hash='#parts/'+encodeURIComponent(e.target.value)},350)};
+ $('#pn').onclick=()=>modal('<h3 style="margin-bottom:10px">Nova participante</h3>'+partForm(),fd=>{if(!fd.nome)return false;S.parts.push({id:uid(),criado:hoje(),prog:{},...fd});log('Participante cadastrada: '+fd.nome);save();render()});
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const p=P(b.dataset.e);modal('<h3 style="margin-bottom:10px">Editar participante</h3>'+partForm(p)+'<div class="row" style="margin-top:10px"><button type="button" class="btn s l" id="pdel" style="color:var(--bad)">Excluir cadastro</button></div>',fd=>{Object.assign(p,fd);save();render()});
+  $('#pdel').onclick=()=>{if(confirmTwice(p.nome)){S.parts=S.parts.filter(x=>x!==p);save();document.querySelector('.modal').remove();render()}}});
+};
+function confirmTwice(n){const b=document.querySelector('#pdel');if(b.dataset.c){return true}b.dataset.c=1;b.textContent='Toque de novo para excluir '+n;return false}
+
+/* ---------------- DIAGNÓSTICO ---------------- */
+function pickBar(r){return `<div class="row" style="margin-bottom:12px"><label style="flex:1 1 260px">Participante<select id="pp">${S.parts.length?partOpts(rarg()):'<option value="">cadastre uma participante</option>'}</select></label></div>`}
+function bindPick(base){const s=$('#pp');if(s)s.onchange=e=>location.hash='#'+base+'/'+e.target.value}
+const curP=()=>P(rarg())||S.parts[0];
+V.diag=()=>{const p=curP();if(p&&!rarg()){location.replace('#diag/'+p.id);return}
+ $('#view').innerHTML=pickBar()+(p?`<div class="grid g2"><div class="card"><h3>Questionário rápido</h3><p class="small mut">A HELENA usa estas respostas e o cadastro para entender o momento da participante.</p>
+  <div class="form" id="dq">${[['renda','Renda mensal atual do negócio (aprox.)'],['horas','Horas por semana dedicadas'],['canal','Onde vende hoje'],['desafio','Maior desafio agora'],['meta','Meta para 12 meses'],['apoio','Que apoio mais ajudaria']].map(([k,l])=>`<label style="grid-column:1/-1">${l}<input name="${k}" value="${esc((p.dq||{})[k])}" maxlength="300"></label>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn v" id="dgo">✨ Gerar diagnóstico com a HELENA</button></div><div id="dmsg" class="small mut" style="margin-top:8px"></div></div>
+  <div class="card" id="dres">${diagHTML(p)}</div></div>`:`<div class="empty">Cadastre uma participante primeiro. <a href="#parts">Ir para Participantes</a></div>`)+FOOT;
+ bindPick('diag');if(!p)return;
+ $('#dgo').onclick=async()=>{p.dq=Object.fromEntries([...document.querySelectorAll('#dq input')].map(i=>[i.name,i.value]));save();$('#dgo').disabled=true;$('#dmsg').textContent='A HELENA está analisando…';
+  try{const d=await helenaJSON(helenaSys(p)+`\n\nRESPOSTAS DO QUESTIONÁRIO: ${JSON.stringify(p.dq)}\n\nFaça o diagnóstico empreendedor desta participante. Responda em ${LANGS[S.cfg.lang]} SOMENTE com JSON: {"resumo":"2 a 3 frases","estagio":"Ideia|Validação|Crescimento|Escala|Internacionalização","pontuacao":{"gestao":0-100,"financas":0-100,"vendas":0-100,"formalizacao":0-100,"digital":0-100},"forcas":["..."],"riscos":["..."],"prioridades":["3 a 5 ações para os próximos 30 dias"],"trilhas":["ids entre gestao, fin, vendas, formal, mundo"]}`);
+   if(!d||!d.resumo)throw{code:'formato'};p.diag={...d,data:hoje()};log('Diagnóstico gerado: '+p.nome);save();$('#dres').innerHTML=diagHTML(p);$('#dmsg').textContent='Diagnóstico pronto.'}
+  catch(e){$('#dmsg').textContent=iaErr(e)}finally{$('#dgo').disabled=false}};
+};
+function diagHTML(p){const d=p.diag;if(!d)return '<h3>Diagnóstico</h3><div class="empty" style="margin-top:10px">Ainda sem diagnóstico. Preencha ao lado e peça à HELENA.</div>';
+ const sc=d.pontuacao||{};return `<div class="row"><h3>Diagnóstico · ${esc(p.nome)}</h3><span class="sp"></span><span class="pill g">${esc(d.estagio||'')}</span></div><p>${esc(d.resumo)}</p>
+ ${Object.entries({gestao:'Gestão',financas:'Finanças',vendas:'Vendas',formalizacao:'Formalização',digital:'Presença digital'}).map(([k,l])=>`<div class="small" style="margin:6px 0 3px">${l} · ${Number(sc[k]||0)}%</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,Number(sc[k]||0)))}%"></i></div>`).join('')}
+ <div class="grid g2" style="margin-top:12px"><div><b>Forças</b><ul>${(d.forcas||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Riscos</b><ul>${(d.riscos||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ <b>Prioridades para 30 dias</b><ol>${(d.prioridades||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <div class="row noprint"><a class="btn s v" href="#plano/${p.id}">🧭 Montar o plano</a><a class="btn s l" href="#academia/${p.id}">🎓 Trilhas recomendadas</a><button class="btn s l" onclick="window.print()">🖨️ Imprimir</button></div><p class="small mut">Gerado em ${fmtD(d.data)} pela HELENA.</p>`}
+
+/* ---------------- PLANO ---------------- */
+V.plano=()=>{const p=curP();if(p&&!rarg()){location.replace('#plano/'+p.id);return}
+ const c=(p&&p.calc)||{mat:'',emb:'',horas:'',vh:'',fixo:'',qtd:'',margem:'40'};
+ $('#view').innerHTML=pickBar()+(p?`<div class="grid g2"><div class="card"><h3>Calculadora de preço justo</h3><p class="small mut">Custo de cada unidade + parte das despesas fixas + margem.</p>
+  <div class="form" id="calc">${[['mat','Matéria-prima por unidade'],['emb','Embalagem por unidade'],['horas','Minutos de trabalho por unidade'],['vh','Valor da sua hora'],['fixo','Despesas fixas do mês'],['qtd','Unidades vendidas no mês'],['margem','Margem de lucro (%)']].map(([k,l])=>`<label>${l}<input name="${k}" inputmode="decimal" value="${esc(c[k])}"></label>`).join('')}</div>
+  <div id="cres" class="card" style="margin-top:12px;background:#0d0626"></div></div>
+  <div class="card"><div class="row"><h3>Plano de negócios</h3><span class="sp"></span><button class="btn v s" id="pgo">✨ Gerar com a HELENA</button></div><div id="pmsg" class="small mut" style="margin:6px 0"></div><div id="pres">${planoHTML(p)}</div></div></div>`:`<div class="empty">Cadastre uma participante primeiro. <a href="#parts">Ir para Participantes</a></div>`)+FOOT;
+ bindPick('plano');if(!p)return;
+ const num=v=>Number(String(v||'').replace(/\./g,'').replace(',','.'))||0;
+ const calc=()=>{const f=Object.fromEntries([...document.querySelectorAll('#calc input')].map(i=>[i.name,i.value]));p.calc=f;save();
+  const custo=num(f.mat)+num(f.emb)+num(f.horas)/60*num(f.vh)+(num(f.qtd)?num(f.fixo)/num(f.qtd):0);const preco=custo*(1+num(f.margem)/100);
+  $('#cres').innerHTML=`<div class="row"><div class="kpi"><span>Custo por unidade</span><b style="font-size:22px">${money(custo)}</b></div><span class="sp"></span><div class="kpi"><span>Preço sugerido</span><b style="font-size:26px">${money(preco)}</b></div></div><div class="small mut">Lucro por unidade: ${money(preco-custo)} · No mês (${num(f.qtd)} un.): ${money((preco-custo)*num(f.qtd))}</div>`};
+ document.querySelectorAll('#calc input').forEach(i=>i.oninput=calc);calc();
+ $('#pgo').onclick=async()=>{$('#pgo').disabled=true;$('#pmsg').textContent='A HELENA está montando o plano…';
+  try{const d=await helenaJSON(helenaSys(p)+`\n\nCALCULADORA DE PREÇO: ${JSON.stringify(p.calc||{})}\n\nMonte um plano de negócios enxuto e prático para esta participante. Responda em ${LANGS[S.cfg.lang]} SOMENTE com JSON: {"resumo":"","proposta_valor":"","publico":"","canais":["..."],"precificacao":"","metas":[{"prazo":"30 dias|90 dias|12 meses","meta":""}],"acoes":[{"semana":1,"acao":""}],"investimento_inicial":"","indicadores":["..."],"proximo_nivel":""}`);
+   if(!d||!d.resumo)throw{code:'formato'};p.plano={...d,data:hoje()};log('Plano gerado: '+p.nome);save();$('#pres').innerHTML=planoHTML(p);$('#pmsg').textContent='Plano pronto.'}
+  catch(e){$('#pmsg').textContent=iaErr(e)}finally{$('#pgo').disabled=false}};
+};
+function planoHTML(p){const d=p.plano;if(!d)return '<div class="empty">Ainda sem plano. A HELENA monta a partir do cadastro, do diagnóstico e da calculadora.</div>';
+ return `<p><b>${esc(d.resumo)}</b></p><p><b>Proposta de valor:</b> ${esc(d.proposta_valor)}</p><p><b>Público:</b> ${esc(d.publico)}</p><p><b>Canais:</b> ${esc((d.canais||[]).join(' · '))}</p><p><b>Preço:</b> ${esc(d.precificacao)}</p>
+ <b>Metas</b><ul>${(d.metas||[]).map(m=>`<li><b>${esc(m.prazo)}:</b> ${esc(m.meta)}</li>`).join('')}</ul><b>Ações por semana</b><ol>${(d.acoes||[]).map(a=>`<li>${esc(a.acao)}</li>`).join('')}</ol>
+ <p><b>Investimento inicial:</b> ${esc(d.investimento_inicial)}</p><p><b>Indicadores:</b> ${esc((d.indicadores||[]).join(' · '))}</p><p><b>Próximo nível:</b> ${esc(d.proximo_nivel)}</p>
+ <div class="row noprint"><button class="btn s l" onclick="window.print()">🖨️ Imprimir plano</button></div><p class="small mut">Gerado em ${fmtD(d.data)} pela HELENA.</p>`}
+
+/* ---------------- ACADEMIA ---------------- */
+function trilhasOk(p){return TRILHAS.filter(t=>t.a.every((_,i)=>(p.prog||{})[t.id+i])).length}
+V.academia=()=>{const p=curP();if(p&&!rarg()){location.replace('#academia/'+p.id);return}
+ const rec=(p&&p.diag&&p.diag.trilhas)||[];
+ $('#view').innerHTML=pickBar()+(p?`<div class="grid g2">${TRILHAS.map(t=>{const done=t.a.filter((_,i)=>(p.prog||{})[t.id+i]).length,ok=done===t.a.length;
+  return `<div class="card"><div class="row"><h3>${t.i} ${t.n}</h3><span class="sp"></span>${rec.includes(t.id)?'<span class="pill g">recomendada</span>':''}${ok?'<span class="pill ok">concluída</span>':''}</div>
+  <div class="bar" style="margin:10px 0"><i style="width:${done/t.a.length*100}%"></i></div>
+  ${t.a.map((a,i)=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);flex:1"><input type="checkbox" style="width:auto" data-k="${t.id+i}" ${(p.prog||{})[t.id+i]?'checked':''}> ${i+1}. ${esc(a)}</label><button class="btn s l" data-aula="${esc(t.n+' — '+a)}">Aula com a HELENA</button></div>`).join('')}
+  ${ok?`<div class="row" style="margin-top:10px"><button class="btn s" data-cert="${t.id}">🎓 Certificado</button></div>`:''}</div>`}).join('')}</div>`:`<div class="empty">Cadastre uma participante primeiro. <a href="#parts">Ir para Participantes</a></div>`)+FOOT;
+ bindPick('academia');if(!p)return;
+ document.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{p.prog=p.prog||{};p.prog[c.dataset.k]=c.checked;save();render()});
+ document.querySelectorAll('[data-aula]').forEach(b=>b.onclick=()=>{sessionStorage.setItem('hp',p.id);sessionStorage.setItem('hq','Me dê uma aula curta e prática, com exemplo e um exercício, sobre: '+b.dataset.aula);location.hash='#helena'});
+ document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>cert(p,TRILHAS.find(t=>t.id===b.dataset.cert)));
+};
+function cert(p,t){const w=window.open('','_blank');if(!w){toast('Permita a abertura de janelas para imprimir o certificado.');return}
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Certificado · ${esc(p.nome)}</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,serif}.c{width:297mm;height:210mm;box-sizing:border-box;padding:22mm;background:linear-gradient(135deg,#1a0b3d,#4b1d8f);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:10px solid #c9932f}h1{font-size:44px;letter-spacing:.08em;color:#f1c45c;margin:0}h2{font-size:34px;margin:18px 0 6px}p{font-size:18px;max-width:200mm}img{width:90px;border-radius:50%;margin-bottom:10px}</style></head><body><div class="c"><img src="${location.origin}/mulheres/simbolo.jpg"><h1>CERTIFICADO</h1><p>A ELOS Mulheres Empreendedoras Global certifica que</p><h2>${esc(p.nome)}</h2><p>concluiu a trilha <b>${esc(t.n)}</b> da Academia ELOS, com ${t.a.length} módulos.</p><p style="margin-top:26px">${new Date().toLocaleDateString(LOC())}</p><p style="font-size:15px;margin-top:20px">Coordenadora PSP · CEO — Grupo ELOS 360° GLOBAL</p></div><script>setTimeout(()=>print(),600)<\/script></body></html>`);w.document.close()}
+
+/* ---------------- FINANÇAS ---------------- */
+V.fin=()=>{const pid=rarg();const L=S.fin.filter(f=>!pid||f.pid===pid).sort((a,b)=>String(b.data).localeCompare(a.data));
+ const ent=L.filter(f=>f.tipo==='entrada').reduce((s,f)=>s+Number(f.valor||0),0),sai=L.filter(f=>f.tipo==='saida').reduce((s,f)=>s+Number(f.valor||0),0);
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:12px"><label style="flex:1 1 240px">Participante<select id="fp">${partOpts(pid,true)}</select></label><button class="btn v" id="fn">＋ Lançamento</button><button class="btn l" id="fcam">📷 Ler nota/caderno com a HELENA</button></div>
+ <div class="grid g3"><div class="card kpi"><span>Entradas</span><b>${money(ent)}</b></div><div class="card kpi"><span>Saídas</span><b>${money(sai)}</b></div><div class="card kpi"><span>Saldo</span><b>${money(ent-sai)}</b></div></div>
+ <div class="card" style="margin-top:14px"><div class="tw"><table><thead><tr><th>Data</th><th>Participante</th><th>Descrição</th><th>Tipo</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${L.map(f=>`<tr><td>${fmtD(f.data)}</td><td>${esc((P(f.pid)||{}).nome||'—')}</td><td>${esc(f.desc)}</td><td>${f.tipo==='entrada'?'<span class="pill ok">entrada</span>':'<span class="pill bad">saída</span>'}</td><td style="text-align:right">${money(f.valor)}</td><td><button class="btn s l" data-d="${f.id}">✕</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Nenhum lançamento.</td></tr>'}</tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><h3>Integração com o Grupo ELOS</h3><p class="mut small">Para gestão financeira completa (cobrança, boletos, conciliação, bancos) e previdência da empreendedora.</p><div class="row"><a class="btn s" href="/finance" target="_blank">💼 ELOS FINANCE</a><a class="btn s l" href="/prev" target="_blank">🛡️ ELOS PREV</a></div></div>${FOOT}`;
+ $('#fp').onchange=e=>location.hash='#fin/'+e.target.value;
+ const addF=(d)=>modal(`<h3 style="margin-bottom:10px">Lançamento</h3><div class="form"><label>Participante<select name="pid">${partOpts(d.pid||pid,true)}</select></label><label>Data<input type="date" name="data" value="${esc(d.data||hoje())}"></label><label>Tipo<select name="tipo"><option value="entrada" ${d.tipo!=='saida'?'selected':''}>Entrada</option><option value="saida" ${d.tipo==='saida'?'selected':''}>Saída</option></select></label><label>Valor<input name="valor" inputmode="decimal" value="${esc(d.valor||'')}" required></label><label style="grid-column:1/-1">Descrição<input name="desc" value="${esc(d.desc||'')}" maxlength="140"></label></div>`,fd=>{fd.valor=Number(String(fd.valor).replace(/\./g,'').replace(',','.'))||0;S.fin.push({id:uid(),...fd});save();render()});
+ $('#fn').onclick=()=>addF({});
+ $('#fcam').onclick=()=>{const inp=$('#pickImg');inp.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('A HELENA está lendo a foto…');
+  try{const d=await helenaJSON(`Leia a foto (nota fiscal, recibo, comprovante ou página de caderno de contas) e extraia os lançamentos financeiros. Responda SOMENTE com JSON: {"itens":[{"data":"AAAA-MM-DD ou vazio","desc":"","tipo":"entrada|saida","valor":0}]}. Só o que estiver na foto; não invente.`,{images:[await prepImg(f)]});
+   const it=(d&&d.itens)||[];if(!it.length){toast('Não encontrei lançamentos na foto.');return}
+   it.forEach(x=>S.fin.push({id:uid(),pid:pid||'',data:x.data||hoje(),desc:String(x.desc||'').slice(0,140),tipo:x.tipo==='entrada'?'entrada':'saida',valor:Number(x.valor)||0}));log('HELENA leu foto: '+it.length+' lançamento(s)');save();render();toast(it.length+' lançamento(s) lidos da foto. Confira os valores.')}
+  catch(e){toast(iaErr(e))}};inp.click()};
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.fin=S.fin.filter(f=>f.id!==b.dataset.d);save();render()});
+};
+
+/* ---------------- JURÍDICO ---------------- */
+const TEMAS=['Formalização do negócio','Contrato com cliente ou fornecedor','Marca e nome do negócio','Tributos e notas','Previdência da empreendedora','Direitos trabalhistas','Direito de família e patrimônio','Proteção à mulher (violência)','Outro'];
+V.jur=()=>{$('#view').innerHTML=`<div class="card" style="margin-bottom:14px;border-color:#ff6b8a66"><b>Rede de proteção</b><p class="small mut" style="margin:4px 0 0">Em situação de violência, procure ajuda imediata nos canais oficiais do seu país (no Brasil: Ligue 180 e, em emergência, 190). A ELOS acolhe e encaminha com sigilo.</p></div>
+ <div class="row" style="margin-bottom:12px"><span class="sp"></span><button class="btn v" id="jn">＋ Pedido de orientação</button></div>
+ ${S.jur.length?`<div class="grid g2">${S.jur.slice().reverse().map(j=>`<div class="card"><div class="row"><b>${esc(j.tema)}</b><span class="sp"></span><select data-st="${j.id}" style="width:auto">${['Novo','Em orientação','Encaminhado a profissional','Concluído'].map(s=>`<option ${j.st===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div class="small mut">${esc((P(j.pid)||{}).nome||'—')} · ${fmtD(j.data)}</div><p class="small">${esc(j.desc)}</p>${j.ori?`<div class="card" style="background:#0d0626"><b class="small">Orientação inicial da HELENA</b><p class="small" style="white-space:pre-wrap;margin:6px 0 0">${esc(j.ori)}</p></div>`:''}
+  <div class="row" style="margin-top:8px"><button class="btn s l" data-o="${j.id}">✨ Orientação inicial</button></div></div>`).join('')}</div>`:'<div class="empty">Nenhum pedido de orientação.</div>'}${FOOT}`;
+ $('#jn').onclick=()=>modal(`<h3 style="margin-bottom:10px">Pedido de orientação</h3><div class="form"><label>Participante<select name="pid">${partOpts('',true)}</select></label><label>Tema<select name="tema">${TEMAS.map(t=>`<option>${t}</option>`).join('')}</select></label><label style="grid-column:1/-1">Situação<textarea name="desc" maxlength="1500"></textarea></label></div>`,fd=>{S.jur.push({id:uid(),data:hoje(),st:'Novo',...fd});save();render()});
+ document.querySelectorAll('[data-st]').forEach(s=>s.onchange=()=>{S.jur.find(j=>j.id===s.dataset.st).st=s.value;save()});
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const j=S.jur.find(x=>x.id===b.dataset.o);b.disabled=true;b.textContent='A HELENA está analisando…';
+  try{const r=await helena([{role:'user',content:helenaSys(P(j.pid))+`\n\nTEMA: ${j.tema}\nSITUAÇÃO: ${j.desc}\n\nDê uma orientação jurídica inicial, geral e prática (sem substituir advogada), liste documentos a separar e diga quando é preciso encaminhar a profissional da rede ELOS.`}]);j.ori=r.text;j.st=j.st==='Novo'?'Em orientação':j.st;save();render()}
+  catch(e){toast(iaErr(e));b.disabled=false;b.textContent='✨ Orientação inicial'}});
+};
+
+/* ---------------- MARKETPLACE ---------------- */
+V.market=()=>{$('#view').innerHTML=`<div class="row" style="margin-bottom:12px"><span class="mut small">Vitrine dos produtos e serviços das participantes.</span><span class="sp"></span><button class="btn v" id="mn">＋ Produto ou serviço</button></div>
+ ${S.prods.length?`<div class="grid g4">${S.prods.map(x=>`<div class="card prod"><div class="ph" style="${x.foto?`background-image:url(${x.foto})`:''}">${x.foto?'':'🛍️'}</div><b>${esc(x.nome)}</b><div class="small mut">${esc((P(x.pid)||{}).nome||'')} · ${esc(x.cat)}</div><div class="row"><b style="color:var(--gold)">${money(x.preco,x.moeda)}</b><span class="sp"></span><button class="btn s l" data-txt="${x.id}">✨ Texto de venda</button><button class="btn s l" data-del="${x.id}">✕</button></div>${x.copy?`<p class="small" style="white-space:pre-wrap;margin:0">${esc(x.copy)}</p>`:''}</div>`).join('')}</div>`:'<div class="empty">A vitrine está vazia. Cadastre o primeiro produto — dá para tirar a foto na hora.</div>'}${FOOT}`;
+ $('#mn').onclick=()=>{let foto='';const m=modal(`<h3 style="margin-bottom:10px">Produto ou serviço</h3><div class="form"><label>Participante<select name="pid">${partOpts('',true)}</select></label><label>Nome<input name="nome" required maxlength="100"></label><label>Categoria<select name="cat">${SEGS.map(s=>`<option>${s}</option>`).join('')}</select></label><label>Preço<input name="preco" inputmode="decimal"></label><label>Moeda<select name="moeda">${['BRL','USD','EUR','MZN','AOA','ZAR'].map(c=>`<option>${c}</option>`).join('')}</select></label></div><div class="row" style="margin-top:10px"><button type="button" class="btn s l" id="mf">📷 ${tx('Tirar foto')}</button><button type="button" class="btn s l" id="mg">🖼️ ${tx('Galeria')}</button><span id="mfs" class="small mut"></span></div>`,fd=>{fd.preco=Number(String(fd.preco||'').replace(/\./g,'').replace(',','.'))||0;S.prods.push({id:uid(),foto,...fd});save();render()});
+  const pick=inp=>{inp.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;foto=await thumb(f,560);m.querySelector('#mfs').textContent='foto pronta ✓'};inp.click()};
+  m.querySelector('#mf').onclick=()=>pick($('#pickImg'));m.querySelector('#mg').onclick=()=>pick($('#pickGal'))};
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.prods=S.prods.filter(x=>x.id!==b.dataset.del);save();render()});
+ document.querySelectorAll('[data-txt]').forEach(b=>b.onclick=async()=>{const x=S.prods.find(y=>y.id===b.dataset.txt);b.disabled=true;
+  try{const r=await helena([{role:'user',content:helenaSys(P(x.pid))+`\n\nEscreva um texto de venda curto (até 5 linhas, com emojis moderados e chamada para ação) para Instagram/WhatsApp do produto: ${x.nome}, categoria ${x.cat}, preço ${money(x.preco,x.moeda)}.`}]);x.copy=r.text;save();render()}catch(e){toast(iaErr(e));b.disabled=false}});
+};
+
+/* ---------------- MUNDO ---------------- */
+const TIPOS=['Mentora','Investidora','Parceira','Feira / evento','Mercado internacional','Compradora'];
+V.mundo=()=>{const f=rarg();const L=S.rede.filter(r=>!f||r.tipo===f);
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:12px"><div class="chips">${['',...TIPOS].map(t=>`<a class="chip" style="text-decoration:none;color:inherit;${t===f?'border-color:var(--gold)':''}" href="#mundo/${encodeURIComponent(t)}">${t||'Todos'}</a>`).join('')}</div><span class="sp"></span><button class="btn v" id="rn">＋ Conexão</button><button class="btn l" id="rmatch">✨ Conexões ideais (HELENA)</button></div>
+ <div id="rmres"></div>
+ ${L.length?`<div class="grid g3">${L.map(r=>`<div class="card"><div class="row"><b>${esc(r.nome)}</b><span class="sp"></span><span class="pill g">${esc(r.tipo)}</span></div><div class="small mut">${esc(r.pais)}${r.area?' · '+esc(r.area):''}${r.data?' · '+fmtD(r.data):''}</div><p class="small">${esc(r.obs)}</p><div class="row">${r.contato?`<span class="small mut">${esc(r.contato)}</span>`:''}<span class="sp"></span><button class="btn s l" data-del="${r.id}">✕</button></div></div>`).join('')}</div>`:'<div class="empty">Cadastre mentoras, investidoras, parceiras, feiras e mercados para conectar as participantes ao mundo.</div>'}${FOOT}`;
+ $('#rn').onclick=()=>modal(`<h3 style="margin-bottom:10px">Nova conexão</h3><div class="form"><label>Nome<input name="nome" required maxlength="120"></label><label>Tipo<select name="tipo">${TIPOS.map(t=>`<option>${t}</option>`).join('')}</select></label><label>País<input name="pais" maxlength="60"></label><label>Área / setor<input name="area" maxlength="80"></label><label>Data (eventos)<input type="date" name="data"></label><label>Contato<input name="contato" maxlength="120"></label><label style="grid-column:1/-1">Observações<textarea name="obs" maxlength="600"></textarea></label></div>`,fd=>{S.rede.push({id:uid(),...fd});save();render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.rede=S.rede.filter(x=>x.id!==b.dataset.del);save();render()});
+ $('#rmatch').onclick=async()=>{if(!S.parts.length||!S.rede.length){toast('Cadastre participantes e conexões primeiro.');return}$('#rmres').innerHTML='<div class="card mut">A HELENA está cruzando perfis…</div>';
+  try{const d=await helenaJSON(`Você é a HELENA. Cruze as participantes com a rede e sugira as melhores conexões. Responda em ${LANGS[S.cfg.lang]} SOMENTE com JSON: {"conexoes":[{"participante":"","conexao":"","motivo":""}]}\nPARTICIPANTES: ${JSON.stringify(S.parts.map(p=>({nome:p.nome,pais:p.pais,seg:p.seg,nivel:p.nivel,obj:p.obj})))}\nREDE: ${JSON.stringify(S.rede.map(r=>({nome:r.nome,tipo:r.tipo,pais:r.pais,area:r.area})))}`);
+   $('#rmres').innerHTML=`<div class="card" style="margin-bottom:14px"><h3>Conexões sugeridas pela HELENA</h3><ul>${((d&&d.conexoes)||[]).map(c=>`<li><b>${esc(c.participante)}</b> ↔ <b>${esc(c.conexao)}</b>: ${esc(c.motivo)}</li>`).join('')||'<li>Sem sugestões agora.</li>'}</ul></div>`}
+  catch(e){$('#rmres').innerHTML=`<div class="card">${esc(iaErr(e))}</div>`}};
+};
+
+/* ---------------- PILOTO 90 DIAS ---------------- */
+V.piloto=()=>{const n=S.parts.length,act=S.parts.filter(p=>p.diag||p.plano).length,conc=S.parts.filter(p=>trilhasOk(p)>0).length;
+ const notas=S.parts.map(p=>Number(p.nota)).filter(x=>x>0),sat=notas.length?Math.round(notas.reduce((a,b)=>a+b,0)/notas.length/5*100):0;
+ const K=[['Participantes',n,100,n+' / 100'],['Ativação',n?Math.round(act/n*100):0,70,'meta 70%'],['Conclusão',n?Math.round(conc/n*100):0,60,'meta 60%'],['Satisfação',sat,80,'meta 80%']];
+ $('#view').innerHTML=`<div class="grid g4">${K.map(([l,v,m,s])=>`<div class="card kpi"><span>${l}</span><b>${l==='Participantes'?v:v+'%'}</b><div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,l==='Participantes'?v:v/m*100)}%"></i></div><span>${s}</span></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h3>Implantação e critérios de aceite</h3><div class="tw"><table><thead><tr><th></th><th>Fase</th><th>Entregas</th></tr></thead><tbody>${FASES.map(([k,f,e])=>`<tr><td><input type="checkbox" style="width:auto" data-f="${k}" ${S.piloto[k]?'checked':''}></td><td><b>${f}</b></td><td>${e}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><h3>Satisfação das participantes</h3><p class="small mut">Nota de 1 a 5 dada por cada participante.</p><div class="tw"><table><tbody>${S.parts.map(p=>`<tr><td>${esc(p.nome)}</td><td><select data-n="${p.id}" style="width:auto"><option value="">—</option>${[1,2,3,4,5].map(x=>`<option ${Number(p.nota)===x?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td class="mut">Sem participantes.</td></tr>'}</tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><div class="row"><h3>Relatório executivo</h3><span class="sp"></span><button class="btn v s" id="rel">✨ Gerar com a HELENA</button><button class="btn l s" onclick="window.print()">🖨️ Imprimir</button></div><div id="relr" class="small" style="white-space:pre-wrap;margin-top:8px">${esc(S.piloto.rel||'')}</div></div>
+ <div class="card" style="margin-top:14px"><h3>Atividade recente</h3>${S.log.slice(0,12).map(l=>`<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)">${new Date(l.d).toLocaleString(LOC())} · ${esc(l.t)}</div>`).join('')||'<p class="mut small">Sem atividade.</p>'}</div>${FOOT}`;
+ document.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{S.piloto[c.dataset.f]=c.checked;save()});
+ document.querySelectorAll('[data-n]').forEach(s=>s.onchange=()=>{P(s.dataset.n).nota=s.value;save();render()});
+ $('#rel').onclick=async()=>{$('#relr').textContent='A HELENA está escrevendo…';try{const r=await helena([{role:'user',content:`Você é a HELENA. Escreva em ${LANGS[S.cfg.lang]} um relatório executivo curto (até 15 linhas) do piloto ELOS Mulheres Empreendedoras Global para investidores e parceiros, com estes dados reais: ${JSON.stringify({kpis:K.map(k=>({indicador:k[0],valor:k[1]})),fases:FASES.map(f=>({fase:f[1],concluida:!!S.piloto[f[0]]})),segmentos:S.parts.map(p=>p.seg),paises:[...new Set(S.parts.map(p=>p.pais))],produtos:S.prods.length,conexoes:S.rede.length})}. Não invente números.`}]);S.piloto.rel=r.text;save();$('#relr').textContent=r.text}catch(e){$('#relr').textContent=iaErr(e)}};
+};
+
+/* ---------------- DOCUMENTOS ---------------- */
+V.docs=()=>{$('#view').innerHTML=`<div class="grid g3">
+ <a class="card step" href="/docs/ELOS_Mulheres_Empreendedoras_Projeto_Piloto_e882760977d6.pdf" target="_blank"><span class="n">📄</span><span><b>Projeto-piloto (PDF)</b><br><span class="small mut">Proposta institucional · dezembro de 2026</span></span></a>
+ <a class="card step" href="/certificado" target="_blank"><span class="n">🔐</span><span><b>Certificado Digital ELOS</b><br><span class="small mut">Assinatura de termos de adesão e contratos</span></span></a>
+ <a class="card step" href="/sistema" target="_blank"><span class="n">🌐</span><span><b>Elos 360° Global</b><br><span class="small mut">Sistema integrado do Grupo</span></span></a>
+ </div>
+ <div class="grid g3" style="margin-top:14px">${['/mulheres/banner-1.jpg','/mulheres/banner-2.jpg','/mulheres/banner-3.jpg'].map(b=>`<a class="card" href="${b}" target="_blank" style="padding:8px"><img src="${b}" alt="Banner ELOS Mulheres Empreendedoras Global" style="width:100%;border-radius:12px;display:block"></a>`).join('')}</div>${FOOT}`};
+
+/* ---------------- início ---------------- */
+(async()=>{document.documentElement.lang=LOC();render();setSync('local');
+ try{const c=window.claude;if(!c)return;const [db,us,sm]=await Promise.all([c.use('db'),c.use('user'),c.use('sample')]);SAMPLE=sm;
+  if(db&&us&&await us.id()){DB=db;OWNER=us.isOwner&&us.isOwner();const s=await db.collection('mulheres').doc('estado').get();
+   if(s.exists){const d=s.data();if(d&&Array.isArray(d.parts)){S=Object.assign(NEW(),d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}}else save();setSync('ok')}}
+ catch(e){setSync('local')}})();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

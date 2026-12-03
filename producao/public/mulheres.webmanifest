@@ -1,0 +1,13 @@
+{
+ "name": "ELOS Mulheres Empreendedoras Global",
+ "short_name": "ELOS Mulheres",
+ "description": "Capacitação, autonomia econômica e negócios internacionais com a IA HELENA · Grupo ELOS 360 GLOBAL",
+ "id": "/apps/elos-mulheres-empreendedoras.html",
+ "start_url": "/apps/elos-mulheres-empreendedoras.html",
+ "scope": "/apps/",
+ "display": "standalone",
+ "lang": "pt-BR",
+ "background_color": "#0d0626",
+ "theme_color": "#1a0b3d",
+ "icons": [{"src": "/mulheres/simbolo.jpg", "sizes": "256x256", "type": "image/jpeg", "purpose": "any"}]
+}
