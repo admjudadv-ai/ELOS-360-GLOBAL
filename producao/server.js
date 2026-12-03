@@ -1294,10 +1294,10 @@ app.use(async (req, res, next) => {
   } catch (err) { next(err); }
 });
 /* atalhos dos aplicativos da Elos (abrem só com o login da coordenação) */
-const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', 'africa-finance': '/apps/elos-africa-finance-is11-7c41e9a2d5.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html' };
+const ELOS_APPS = { finance: '/apps/elos-finance-is11-1e2de48264.html', 'africa-finance': '/apps/elos-africa-finance-is11-7c41e9a2d5.html', prev: '/apps/elos-prev-sm23-506bc8b4b4.html', 'prev-africa': '/apps/elos-prev-africa-sm23-5e38138e68.html', certificado: '/apps/certificado-digital-elos.html' };
 /* acesso fechado: só a coordenação (login da proprietária). ELOS_APPS_LOCK=1 no Render fecha para todos, inclusive a coordenação. */
 const APPS_LOCK = process.env.ELOS_APPS_LOCK === '1';
-app.get('/:app(finance|africa-finance|prev|prev-africa)', async (req, res, next) => {
+app.get('/:app(finance|africa-finance|prev|prev-africa|certificado)', async (req, res, next) => {
   try {
     const u = await currentUser(req);
     res.set('Cache-Control', 'private, no-store');

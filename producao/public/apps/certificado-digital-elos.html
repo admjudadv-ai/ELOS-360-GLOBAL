@@ -1,0 +1,223 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Certificado Digital ELOS · Grupo ELOS 360 GLOBAL</title>
+<link rel="icon" href="/icons/icon-192.png">
+<script src="/elos-shim.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<script src="/vendor/forge.min.js"></script>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --soft:#eaf0f9; --line:#d6e0ee;
+  --ink:#0c1b33; --mut:#5a6b85; --accent:#1f6fe0; --accent2:#0aa5c9;
+  --ok:#14805a; --okbg:#e2f4ec; --warn:#a86200; --warnbg:#fff2dc; --bad:#b4232c; --badbg:#fde7e8;
+  --hero1:#061a3a; --hero2:#0d3a7a; --heroInk:#eaf3ff;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#06101f; --surface:#0b1a31; --soft:#0f223f; --line:#1d3557;
+  --ink:#e6eefb; --mut:#93a6c3; --accent:#4c93ff; --accent2:#3fd0ef;
+  --ok:#3ccf95; --okbg:#0f2f25; --warn:#ffb648; --warnbg:#33240c; --bad:#ff6b73; --badbg:#3a1418;
+  --hero1:#030a17; --hero2:#0b2d63; --heroInk:#eaf3ff; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{padding:calc(env(safe-area-inset-top,0px) + 28px) 0 28px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroInk);margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.hero .wrap{padding:0 16px;display:grid;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 4px 14px #0006}
+.eyebrow{font:600 12px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#8ec9ff}
+.hero h1{font-size:clamp(26px,4vw,40px)}
+.hero p{margin:0;max-width:70ch;color:#c4d8f5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:12.5px;color:#dcebff}
+.grid{display:grid;gap:18px;margin-top:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.panel h2{font-size:18px;margin-bottom:4px}
+.panel .lead{color:var(--mut);margin:0 0 14px;font-size:14px}
+.stack{display:grid;gap:12px}
+.cert{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:var(--soft)}
+.cert .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cert b{font-size:15px}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:2px 10px;font-size:13.5px}
+.kv span:nth-child(odd){color:var(--mut)}
+.mono{font-family:var(--f-mono);font-size:12.5px;word-break:break-all}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-info{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 14px var(--f-body);border-radius:10px;padding:9px 16px;border:1px solid transparent;cursor:pointer}
+.b1{background:var(--accent);color:#fff}.b3{background:transparent;color:var(--bad);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:var(--soft);color:var(--mut);border:1px solid var(--line)}.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.msg{border-radius:10px;padding:10px 12px;font-size:13.5px}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.info{background:var(--soft);color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.tw{overflow-x:auto}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mut);text-align:center}
+.wide{grid-column:1/-1}
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:12.5px}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <div class="brand"><img src="/logo-circular.png" alt="ELOS 360 GLOBAL"><div class="eyebrow">Grupo ELOS 360 Global · ICP-Brasil</div></div>
+  <h1>Certificado Digital ELOS</h1>
+  <p>Cadastre os certificados do Grupo, acompanhe o vencimento e assine documentos com certificado A1. Vale para todas as plataformas: ELOS 360 Global, ELOS PREV, ELOS FINANCE e ELOS Mulheres Empreendedoras (HELENA).</p>
+  <div class="chips"><span class="chip">e-CNPJ e e-CPF</span><span class="chip">A1 (.pfx) e A3 (token)</span><span class="chip">Assinatura .p7s SHA-256</span><span class="chip">Senha nunca é guardada</span></div>
+</div></header>
+
+<main class="wrap">
+<div class="grid">
+  <section class="panel" aria-labelledby="h-cofre">
+    <h2 id="h-cofre">Certificados cadastrados</h2>
+    <p class="lead">Somente os dados públicos do certificado ficam salvos, na área privada da sua conta Elos. O arquivo .pfx, a chave privada e a senha não são guardados.</p>
+    <div id="certs" class="stack"><div class="empty">Carregando seus certificados…</div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-acoes">
+    <h2 id="h-acoes">Adicionar ou usar certificado</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-a1" aria-selected="true">Cadastrar A1</button>
+      <button role="tab" id="t-a3" aria-selected="false">Cadastrar A3</button>
+      <button role="tab" id="t-sign" aria-selected="false">Assinar documento</button>
+    </div>
+
+    <div id="v-a1" class="stack">
+      <p class="note">Escolha o arquivo do certificado A1 (.pfx ou .p12) e digite a senha. A leitura acontece só neste navegador.</p>
+      <label for="a1-file">Arquivo do certificado<input id="a1-file" type="file" accept=".pfx,.p12"></label>
+      <label for="a1-pass">Senha do certificado<input id="a1-pass" type="password" autocomplete="off"></label>
+      <label for="a1-plat">Uso nas plataformas<select id="a1-plat"><option>Todas as plataformas</option><option>ELOS 360 Global</option><option>ELOS PREV</option><option>ELOS FINANCE</option><option>ELOS Mulheres Empreendedoras</option></select></label>
+      <div class="row"><button class="b1" id="a1-go">Ler e cadastrar</button></div>
+      <div id="a1-msg"></div>
+    </div>
+
+    <div id="v-a3" class="stack" hidden>
+      <p class="note">O A3 fica no token ou cartão e não sai dele. Cadastre os dados para controlar o vencimento; para assinar, use o assinador do token ou o Assinador gov.br.</p>
+      <div class="form">
+        <label for="a3-tit">Titular<input id="a3-tit" placeholder="ELOS 360 GLOBAL INOVA SIMPLES (I.S.)"></label>
+        <label for="a3-doc">CNPJ ou CPF<input id="a3-doc" inputmode="numeric" placeholder="70.274.183/0001-19"></label>
+        <label for="a3-tipo">Tipo<select id="a3-tipo"><option>e-CNPJ A3</option><option>e-CPF A3</option></select></label>
+        <label for="a3-emi">Autoridade certificadora<input id="a3-emi" placeholder="Ex.: Certisign, Serasa, Valid, Soluti"></label>
+        <label for="a3-ini">Válido de<input id="a3-ini" type="date"></label>
+        <label for="a3-fim">Válido até<input id="a3-fim" type="date"></label>
+        <label for="a3-plat">Uso nas plataformas<select id="a3-plat"><option>Todas as plataformas</option><option>ELOS 360 Global</option><option>ELOS PREV</option><option>ELOS FINANCE</option><option>ELOS Mulheres Empreendedoras</option></select></label>
+      </div>
+      <div class="row"><button class="b1" id="a3-go">Cadastrar A3</button></div>
+      <div id="a3-msg"></div>
+    </div>
+
+    <div id="v-sign" class="stack" hidden>
+      <p class="note">Gera uma assinatura digital destacada (.p7s, PKCS#7/CMS com SHA-256) para qualquer arquivo: contrato, NDA, ofício, petição, PDF. Envie o arquivo original junto com o .p7s.</p>
+      <label for="s-doc">Documento a assinar<input id="s-doc" type="file"></label>
+      <label for="s-pfx">Certificado A1 (.pfx)<input id="s-pfx" type="file" accept=".pfx,.p12"></label>
+      <label for="s-pass">Senha do certificado<input id="s-pass" type="password" autocomplete="off"></label>
+      <div class="row"><button class="b1" id="s-go">Assinar e baixar .p7s</button></div>
+      <div id="s-msg"></div>
+      <p class="note">Confira a assinatura no Verificador do ITI: <span class="mono">validar.iti.gov.br</span>. Sem certificado? Use a assinatura gov.br: <span class="mono">assinador.iti.br</span>.</p>
+    </div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="h-plat">
+    <h2 id="h-plat">Uso em cada plataforma</h2>
+    <p class="lead">O mesmo certificado serve a todo o Grupo:</p>
+    <div class="tw"><table>
+      <thead><tr><th>Plataforma</th><th>Para que o certificado serve</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td><b>ELOS 360 Global</b></td><td>Assinar NDAs, memorandos, ofícios e contratos do Grupo</td><td><span class="pill p-ok">Ativo · assinatura .p7s</span></td></tr>
+        <tr><td><b>ELOS PREV</b></td><td>Assinar petições, procurações, contratos de honorários e requerimentos; acesso a PJe, eSocial, FGTS Digital e e-CAC</td><td><span class="pill p-ok">Assinatura ativa</span> <span class="pill p-warn">Órgãos: fase 2</span></td></tr>
+        <tr><td><b>ELOS FINANCE</b></td><td>Assinar faturas, contratos e documentos fiscais; NF-e/NFS-e e certificação na AT de Moçambique</td><td><span class="pill p-ok">Assinatura ativa</span> <span class="pill p-warn">Emissão fiscal: fase 2</span></td></tr>
+        <tr><td><b>ELOS Mulheres Empreendedoras (HELENA)</b></td><td>Termos de adesão, certificados de capacitação e contratos das empreendedoras</td><td><span class="pill p-ok">Ativo · assinatura .p7s</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Fase 2: o acesso direto a órgãos (eSocial, e-CAC, PJe, FGTS Digital, NF-e) usa o certificado guardado de forma protegida no servidor da ELOS. Este painel nunca envia o certificado para fora do seu navegador.</p>
+  </section>
+</div>
+<footer>Certificado Digital ELOS · Grupo ELOS 360 GLOBAL · contato@elos360global.com.br</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{if(!d)return '—';const x=new Date(d);return isNaN(x)?'—':x.toLocaleDateString('pt-BR')};
+const daysLeft=d=>Math.ceil((new Date(d)-new Date())/864e5);
+const onlyD=s=>String(s||'').replace(/\D/g,'');
+const fmtDoc=s=>{const d=onlyD(s);if(d.length===14)return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5');if(d.length===11)return '***.'+d.slice(3,6)+'.'+d.slice(6,9)+'-**';return s||'—'};
+function msg(el,t,k){$(el).innerHTML=`<div class="msg ${k}">${esc(t)}</div>`}
+
+/* armazenamento: área privada da conta Elos no servidor próprio, com reserva no navegador */
+let DB=null,UID=null,CERTS=[];const KEY='elos_cert_registry';
+const RT=window.claude;
+async function loadCerts(){
+  try{const l=localStorage.getItem(KEY);if(l)CERTS=JSON.parse(l)}catch(_){}
+  render();
+  try{if(!RT)return;const [db,us]=await Promise.all([RT.use('db'),RT.use('user')]);if(!db||!us)return;
+    UID=await us.id();DB=db;const snap=await db.doc('data/users/'+UID+'/elos_certificados').get();
+    if(snap.exists){const v=snap.data();CERTS=Array.isArray(v.lista)?v.lista:[];try{localStorage.setItem(KEY,JSON.stringify(CERTS))}catch(_){}}
+    render()}catch(e){}
+}
+async function saveCerts(){try{localStorage.setItem(KEY,JSON.stringify(CERTS))}catch(_){}
+  if(DB&&UID){try{await DB.doc('data/users/'+UID+'/elos_certificados').set({lista:CERTS,atualizado:Date.now()})}catch(e){msg('#a1-msg','Salvo neste aparelho; não foi possível salvar no servidor da Elos agora.','info')}}}
+
+function render(){const box=$('#certs');
+  if(!CERTS.length){box.innerHTML='<div class="empty">Nenhum certificado cadastrado ainda. Use "Cadastrar A1" ou "Cadastrar A3" ao lado.</div>';return}
+  box.innerHTML=CERTS.slice().sort((a,b)=>String(a.fim).localeCompare(String(b.fim))).map(c=>{const d=daysLeft(c.fim);
+    const st=d<0?['p-bad','Vencido']:d<=30?['p-warn','Vence em '+d+' dia(s)']:['p-ok','Válido · '+d+' dias'];
+    const tot=Math.max(1,(new Date(c.fim)-new Date(c.ini))/864e5);const pct=Math.max(0,Math.min(100,(d/tot)*100));
+    return `<article class="cert"><div class="top"><b>${esc(c.titular)}</b><span class="pill ${st[0]}">${esc(st[1])}</span><span class="pill p-info">${esc(c.tipo)}</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${pct}%;background:var(${d<0?'--bad':d<=30?'--warn':'--ok'})"></i></div>
+    <div class="kv"><span>Documento</span><span>${esc(fmtDoc(c.doc))}</span><span>Emissora</span><span>${esc(c.emissora||'—')}</span><span>Validade</span><span>${fmtD(c.ini)} a ${fmtD(c.fim)}</span><span>Plataformas</span><span>${esc(c.plataformas||'Todas as plataformas')}</span>${c.serie?`<span>Nº de série</span><span class="mono">${esc(c.serie)}</span>`:''}</div>
+    <div class="row"><button class="b3" data-del="${esc(c.id)}">Remover cadastro</button></div></article>`}).join('');
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{CERTS=CERTS.filter(x=>x.id!==b.dataset.del);saveCerts();render()})}
+
+function readFile(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ko(r.error);r.readAsArrayBuffer(f)})}
+const bin=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return s};
+async function openPfx(file,pass){if(!window.forge)throw new Error('A biblioteca de criptografia não carregou. Recarregue a página.');
+  const der=bin(await readFile(file));let p12;
+  try{p12=forge.pkcs12.pkcs12FromAsn1(forge.asn1.fromDer(der),pass)}catch(e){throw new Error('Senha incorreta ou arquivo que não é um certificado A1 válido.')}
+  const certs=(p12.getBags({bagType:forge.pki.oids.certBag})[forge.pki.oids.certBag]||[]).map(b=>b.cert).filter(Boolean);
+  const kb=(p12.getBags({bagType:forge.pki.oids.pkcs8ShroudedKeyBag})[forge.pki.oids.pkcs8ShroudedKeyBag]||[])[0]||(p12.getBags({bagType:forge.pki.oids.keyBag})[forge.pki.oids.keyBag]||[])[0];
+  if(!certs.length||!kb)throw new Error('O arquivo não contém certificado e chave privada.');
+  const key=kb.key;const cert=certs.find(c=>{try{return c.publicKey.n.equals(key.n)}catch(_){return false}})||certs[0];
+  return {cert,key,chain:certs}}
+function certInfo(cert){const cn=(cert.subject.getField('CN')||{}).value||'';const parts=cn.split(':');const titular=parts[0]||cn;const doc=onlyD(parts[1]||'');
+  const issuer=(cert.issuer.getField('CN')||{}).value||(cert.issuer.getField('O')||{}).value||'';
+  return {titular,doc,tipo:doc.length===14?'e-CNPJ A1':doc.length===11?'e-CPF A1':'Certificado A1',emissora:issuer,ini:cert.validity.notBefore.toISOString(),fim:cert.validity.notAfter.toISOString(),serie:cert.serialNumber}}
+
+$('#a1-go').onclick=async()=>{const f=$('#a1-file').files[0],p=$('#a1-pass').value;if(!f){msg('#a1-msg','Escolha o arquivo .pfx do certificado.','bad');return}
+  const b=$('#a1-go');b.disabled=true;msg('#a1-msg','Lendo o certificado neste navegador…','info');
+  try{const {cert}=await openPfx(f,p);const i=certInfo(cert);
+    if(CERTS.some(c=>c.serie&&c.serie===i.serie)){msg('#a1-msg','Este certificado já está cadastrado.','info')}
+    else{CERTS.push({id:'c'+Date.now().toString(36),...i,plataformas:$('#a1-plat').value,cadastro:new Date().toISOString()});await saveCerts();render();
+      msg('#a1-msg',`Cadastrado: ${i.titular} · válido até ${fmtD(i.fim)}. A senha e a chave privada não foram guardadas.`,'ok')}}
+  catch(e){msg('#a1-msg',e.message,'bad')}finally{$('#a1-pass').value='';b.disabled=false}};
+
+$('#a3-go').onclick=async()=>{const t=$('#a3-tit').value.trim(),fim=$('#a3-fim').value;if(!t||!fim){msg('#a3-msg','Informe pelo menos o titular e a data de validade.','bad');return}
+  CERTS.push({id:'c'+Date.now().toString(36),titular:t,doc:onlyD($('#a3-doc').value),tipo:$('#a3-tipo').value,emissora:$('#a3-emi').value.trim(),ini:$('#a3-ini').value||new Date().toISOString(),fim,plataformas:$('#a3-plat').value,cadastro:new Date().toISOString()});
+  await saveCerts();render();msg('#a3-msg','Certificado A3 cadastrado. O alerta de vencimento aparece neste painel.','ok')};
+
+async function baixar(nome,bytes){const blob=new Blob([bytes],{type:'application/pkcs7-signature'});
+  try{const dl=RT?await RT.use('downloads'):null;if(dl){await dl.save({filename:nome,data:blob});return}}catch(e){if(e&&/cancel|declin/.test(e.code||''))throw new Error('Download cancelado. A assinatura não foi salva.')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}
+
+$('#s-go').onclick=async()=>{const doc=$('#s-doc').files[0],pfx=$('#s-pfx').files[0],p=$('#s-pass').value;
+  if(!doc||!pfx){msg('#s-msg','Escolha o documento e o certificado A1.','bad');return}
+  const b=$('#s-go');b.disabled=true;msg('#s-msg','Assinando neste navegador…','info');
+  try{const {cert,key,chain}=await openPfx(pfx,p);if(new Date()>cert.validity.notAfter)throw new Error('O certificado está vencido. Renove antes de assinar.');
+    const p7=forge.pkcs7.createSignedData();p7.content=forge.util.createBuffer(bin(await readFile(doc)));
+    chain.forEach(c=>p7.addCertificate(c));
+    p7.addSigner({key,certificate:cert,digestAlgorithm:forge.pki.oids.sha256,authenticatedAttributes:[{type:forge.pki.oids.contentType,value:forge.pki.oids.data},{type:forge.pki.oids.messageDigest},{type:forge.pki.oids.signingTime,value:new Date()}]});
+    p7.sign({detached:true});const der=forge.asn1.toDer(p7.toAsn1()).getBytes();const out=new Uint8Array(der.length);for(let i=0;i<der.length;i++)out[i]=der.charCodeAt(i);
+    const name=doc.name+'.p7s';await baixar(name,out);
+    msg('#s-msg',`Assinado por ${certInfo(cert).titular}. Arquivo ${name} pronto: envie-o junto com o documento original.`,'ok')}
+  catch(e){msg('#s-msg',e.message,'bad')}finally{$('#s-pass').value='';b.disabled=false}};
+
+const TABS=[['t-a1','v-a1'],['t-a3','v-a3'],['t-sign','v-sign']];
+TABS.forEach(([t,v])=>$('#'+t).onclick=()=>{TABS.forEach(([t2,v2])=>{$('#'+t2).setAttribute('aria-selected',String(t2===t));$('#'+v2).hidden=t2!==t})});
+loadCerts();
+</script>
+</body></html>

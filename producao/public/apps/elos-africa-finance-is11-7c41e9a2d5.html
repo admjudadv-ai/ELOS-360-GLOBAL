@@ -774,7 +774,7 @@ nav();render();load();
 </style>
 <script>
 (()=>{if(window.__elosx)return;window.__elosx=1;
-const LIB={h:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',p:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',x:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'};
+const LIB={h:'/vendor/html2canvas.min.js',p:'/vendor/jspdf.umd.min.js',x:'/vendor/xlsx.full.min.js'};
 const LD={};const lj=s=>LD[s]||(LD[s]=new Promise((ok,ko)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=()=>{delete LD[s];ko(new Error('biblioteca não carregou'))};document.head.append(e)}));
 let DL=null;(async()=>{try{DL=window.claude?await window.claude.use('downloads'):null}catch(e){DL=null}})();
 const toast=m=>{const t=document.createElement('div');t.className='elosx-t';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)};
