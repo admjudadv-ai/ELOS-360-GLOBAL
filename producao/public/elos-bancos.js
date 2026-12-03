@@ -1,4 +1,4 @@
-/* Elos 360° Global — painel "Bancos · Mercado Pago" dentro dos aplicativos (servidor próprio).
+/* Elos 360° Global — painel "Bancos" dentro do menu de cada software (servidor próprio), sem botão por fora.
    Fala com /api/bancos, que repassa ao serviço ELOS Bancos. Aparece só para a coordenação. */
 (function () {
   'use strict';
@@ -33,9 +33,9 @@
   var B = 'mp', cobrancas = [], ext = [];
   function ui() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var btn = document.createElement('button'); btn.id = 'ebk-b'; btn.type = 'button'; btn.textContent = '🏦 Bancos · Mercado Pago, C6, Asaas';
+    var btn = { onclick: null };
     var ov = document.createElement('div'); ov.id = 'ebk';
-    ov.innerHTML = '<div class="p" role="dialog" aria-label="Bancos"><div class="row"><div><h2>Bancos · Mercado Pago, C6 Bank e Asaas</h2><div class="mut">Ligado ao servidor ELOS Bancos. As chaves ficam só no servidor.</div></div><span class="sp"></span><button class="l" data-x>Fechar</button></div>' +
+    ov.innerHTML = '<div class="p" role="dialog" aria-label="Bancos"><div class="row"><div><h2>Bancos</h2><div class="mut">Ligado ao servidor ELOS Bancos. As chaves ficam só no servidor.</div></div><span class="sp"></span><button class="l" data-x>Fechar</button></div>' +
       '<div class="row" style="margin-top:12px"><label>Banco<select id="ebk-bk">' + Object.keys(BANCOS).map(function (k) { return '<option value="' + k + '">' + BANCOS[k] + '</option>'; }).join('') + '</select></label><span id="ebk-st" class="mut"></span></div>' +
       '<div id="ebk-m"></div>' +
       '<h3>Emitir cobrança</h3><form id="ebk-f" class="card"><div class="row">' +
@@ -46,7 +46,17 @@
       '<h3>Cobranças</h3><div class="row"><select id="ebk-fs"><option value="abertas">Abertas</option><option value="pagas">Pagas</option><option value="vencidas">Vencidas</option></select><button class="l" id="ebk-lr">Atualizar</button></div><div id="ebk-l" class="card"><span class="mut">Toque em Atualizar.</span></div>' +
       '<h3>Extrato para conciliação</h3><div class="row"><label>De<input type="date" id="ebk-i"></label><label>Até<input type="date" id="ebk-e"></label><button class="l" id="ebk-xr">Buscar</button><button class="l" id="ebk-xc">Baixar CSV</button></div>' +
       '<div class="mut" style="margin-top:4px">O CSV entra no ELOS FINANCE em Conciliação bancária → Importar OFX ou CSV.</div><div id="ebk-x" class="card"><span class="mut">Escolha o período e toque em Buscar.</span></div></div>';
-    document.body.appendChild(btn); document.body.appendChild(ov);
+    document.body.appendChild(ov);
+    /* item "Bancos" no menu lateral do próprio software (refeito sempre que o menu é redesenhado) */
+    function porNoMenu() {
+      var nav = document.getElementById('nav'); if (!nav || nav.querySelector('[data-ebk]')) return;
+      var a = document.createElement('a'); a.href = '#'; a.setAttribute('data-ebk', '1'); a.setAttribute('role', 'button');
+      a.innerHTML = '<i>🏦</i>Bancos'; a.onclick = function (e) { e.preventDefault(); btn.onclick(); };
+      var sec = document.createElement('div'); sec.className = 'sec'; sec.setAttribute('data-ebk', '1'); sec.textContent = 'FINANCEIRO';
+      nav.appendChild(sec); nav.appendChild(a);
+    }
+    porNoMenu(); new MutationObserver(porNoMenu).observe(document.body, { childList: true, subtree: true });
+    window.elosBancosAbrir = function () { btn.onclick(); };
     var $ = function (s) { return ov.querySelector(s); };
     $('#ebk-i').value = diasAtras(30); $('#ebk-e').value = hoje(); $('[name=vencimento]').value = diasAtras(-3);
     var msg = function (t, e) { $('#ebk-m').innerHTML = t ? '<div class="msg' + (e ? ' e' : '') + '">' + esc(t) + '</div>' : ''; };

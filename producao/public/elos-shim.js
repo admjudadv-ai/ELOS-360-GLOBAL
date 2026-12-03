@@ -85,7 +85,40 @@
     profiles: function (ids) { return api('POST', '/api/profiles', { ids: ids }); },
     search: function (q) { return api('GET', '/api/users?q=' + encodeURIComponent(q || '')); }
   };
-  var SAMPLE = function (prompt) { return api('POST', '/api/ai', { prompt: String(prompt) }); };
+  /* IA dos aplicativos (Vini, Jacque, HELENA): texto, fotos tiradas na hora e documentos, pelo servidor da Elos */
+  function toB64(f) {
+    return new Promise(function (ok) {
+      try {
+        var t = String((f && f.type) || '');
+        if (typeof f === 'string') { var m = /^data:(image\/[a-z]+);base64,(.*)$/i.exec(f); return ok(m ? { type: m[1].toLowerCase(), data: m[2] } : null); }
+        if (!/^image\/(jpeg|png|webp|gif)$/i.test(t)) {
+          /* fotos HEIC/outros formatos: converte para JPEG no próprio aparelho */
+          var u = URL.createObjectURL(f), im = new Image();
+          im.onload = function () { try { var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok({ type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] }); } catch (e) { ok(null); } };
+          im.onerror = function () { URL.revokeObjectURL(u); ok(null); }; im.src = u; return;
+        }
+        var r = new FileReader();
+        r.onload = function () { ok({ type: t.toLowerCase(), data: String(r.result).split(',')[1] }); };
+        r.onerror = function () { ok(null); };
+        r.readAsDataURL(f);
+      } catch (e) { ok(null); }
+    });
+  }
+  function msgText(c) { return typeof c === 'string' ? c : (Array.isArray(c) ? c.map(function (b) { return b && b.type === 'text' ? b.text : ''; }).join('\n') : String(c == null ? '' : c)); }
+  function aiCall(msgs, opts, json) {
+    opts = opts || {};
+    var list = (Array.isArray(msgs) ? msgs : [{ role: 'user', content: msgs }]).map(function (m) { return { role: m.role === 'assistant' ? 'assistant' : 'user', content: msgText(m.content) }; });
+    var imgs = [];
+    (Array.isArray(msgs) ? msgs : []).forEach(function (m) { (Array.isArray(m.content) ? m.content : []).forEach(function (b) { if (b && b.type === 'image' && b.source && b.source.data) imgs.push(Promise.resolve({ type: b.source.media_type, data: b.source.data })); }); });
+    (opts.images || []).forEach(function (f) { imgs.push(toB64(f)); });
+    return Promise.all(imgs).then(function (im) {
+      return fetch('/api/ai/app', { method: 'POST', headers: H, credentials: 'same-origin', body: JSON.stringify({ app: document.title || '', messages: list, images: im.filter(Boolean), json: !!json }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || ('erro ' + r.status)); e.code = j.code || (r.status === 429 ? 'rate_limited' : r.status === 403 || r.status === 401 ? 'not_granted' : 'unavailable'); throw e; } return j; }); });
+    });
+  }
+  var SAMPLE = function (msgs, opts) { return aiCall(msgs, opts, false); };
+  SAMPLE.json = function (prompt, opts) { return aiCall(prompt, opts, true); };
+  SAMPLE.limits = function () { return Promise.resolve({ images: true }); };
   var DOWNLOADS = {
     save: function (o) {
       try {

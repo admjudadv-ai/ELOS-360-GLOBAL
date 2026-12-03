@@ -263,12 +263,12 @@ app.use((req, res, next) => {
   res.setHeader('Cross-Origin-Opener-Policy', req.path.startsWith('/social/') ? 'unsafe-none' : 'same-origin');
   res.setHeader('Cross-Origin-Resource-Policy', req.path.startsWith('/email/') ? 'cross-origin' : 'same-site');
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
   if (secureReq(req)) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' mailto:");
   next();
 });
-app.use(express.json({ limit: '1mb', type: req => !String(req.originalUrl || '').startsWith('/api/dossie') && /json/i.test(String(req.headers['content-type'] || '')), verify: (req, res, buf) => { if (req.originalUrl.startsWith('/api/whatsapp')) req.rawBody = buf; } }));
+app.use(express.json({ limit: '1mb', type: req => !String(req.originalUrl || '').startsWith('/api/dossie') && !String(req.originalUrl || '').startsWith('/api/ai/app') && /json/i.test(String(req.headers['content-type'] || '')), verify: (req, res, buf) => { if (req.originalUrl.startsWith('/api/whatsapp')) req.rawBody = buf; } }));
 
 /* CSRF: toda escrita exige o cabeçalho X-Elos (navegadores não o enviam entre sites sem CORS) */
 app.use('/api', (req, res, next) => {
@@ -589,6 +589,44 @@ app.post('/api/ai', async (req, res) => {
     if (!r.ok || !text) return res.status(502).json({ error: 'IA indisponível' });
     res.json({ text });
   } catch { res.status(502).json({ error: 'IA indisponível' }); }
+});
+
+/* IA dos aplicativos da Elos (Vini, Jacque, HELENA): texto, fotos e documentos, direto do servidor da Elos */
+const APP_IA = { 'ELOS FINANCE': 'Jacque', 'ELOS ÁFRICA FINANCE': 'Jacque', 'ELOS PREV': 'Vini', 'ELOS PREV AFRICA': 'Vini', 'ELOS MULHERES': 'HELENA' };
+function appSys(app) {
+  const a = String(app || '').slice(0, 80).toUpperCase();
+  const k = Object.keys(APP_IA).sort((x, y) => y.length - x.length).find(n => a.includes(n));
+  const nome = k ? APP_IA[k] : 'Elora';
+  return `Você é a ${nome}, inteligência artificial própria do software ${k || 'Elos 360° Global'}, do Grupo ELOS 360 GLOBAL. Responda no idioma do usuário (padrão: português do Brasil), com precisão e sem inventar dados. Quando receber fotos ou documentos, leia com atenção números, datas, nomes, valores e códigos. Quando o pedido exigir JSON, responda somente com o JSON válido, sem texto antes ou depois.`;
+}
+const IMG_OK = /^image\/(jpeg|png|webp|gif)$/;
+app.post('/api/ai/app', express.json({ limit: '16mb' }), async (req, res) => {
+  if (!AI_KEY) return res.status(503).json({ error: 'IA não configurada', code: 'not_granted' });
+  if (!req.user || !can(req.level, 'interact')) return res.status(403).json({ error: 'sem permissão', code: 'not_granted' });
+  if (limited('aiapp:' + req.user.id, req.user.isOwner ? 300 : 60, 36e5)) return res.status(429).json({ error: 'Limite de uso da IA atingido nesta hora.', code: 'rate_limited' });
+  try {
+    const b = req.body || {};
+    const imgs = (Array.isArray(b.images) ? b.images : []).slice(0, 4).filter(i => i && IMG_OK.test(i.type) && typeof i.data === 'string' && i.data.length < 7e6);
+    let msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-30).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 60000) })).filter(m => m.content);
+    if (!msgs.length) return res.status(400).json({ error: 'pedido vazio' });
+    if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: 'Continue.' });
+    if (imgs.length) { const last = msgs[msgs.length - 1]; last.content = [...imgs.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.type, data: i.data } })), { type: 'text', text: last.content }]; }
+    const json = !!b.json;
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': AI_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: json ? 4000 : 2000, system: appSys(b.app) + (json ? ' Responda somente com JSON válido.' : ''), messages: msgs }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) return res.status(429).json({ error: 'IA ocupada; tente em instantes.', code: 'rate_limited' });
+    const text = (j.content || []).map(x => x.text || '').join('').trim();
+    if (!r.ok || !text) return res.status(502).json({ error: 'IA indisponível', code: 'unavailable' });
+    if (!json) return res.json({ text });
+    const t = text.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    const i0 = t.search(/[[{]/), i1 = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
+    let data = null; try { data = JSON.parse(i0 >= 0 && i1 > i0 ? t.slice(i0, i1 + 1) : t); } catch { return res.status(502).json({ error: 'resposta fora do formato', code: 'formato', text }); }
+    res.json({ data, text });
+  } catch (e) { res.status(502).json({ error: 'IA indisponível', code: 'unavailable' }); }
 });
 
 /* Elora — inteligência da Elos 360° Global, presente em todas as janelas */
