@@ -33,9 +33,9 @@
   var B = 'mp', cobrancas = [], ext = [];
   function ui() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var btn = document.createElement('button'); btn.id = 'ebk-b'; btn.type = 'button'; btn.textContent = '🏦 Bancos · Mercado Pago';
+    var btn = document.createElement('button'); btn.id = 'ebk-b'; btn.type = 'button'; btn.textContent = '🏦 Bancos · Mercado Pago, C6, Asaas';
     var ov = document.createElement('div'); ov.id = 'ebk';
-    ov.innerHTML = '<div class="p" role="dialog" aria-label="Bancos"><div class="row"><div><h2>Bancos · Mercado Pago</h2><div class="mut">Ligado ao servidor ELOS Bancos. As chaves ficam só no servidor.</div></div><span class="sp"></span><button class="l" data-x>Fechar</button></div>' +
+    ov.innerHTML = '<div class="p" role="dialog" aria-label="Bancos"><div class="row"><div><h2>Bancos · Mercado Pago, C6 Bank e Asaas</h2><div class="mut">Ligado ao servidor ELOS Bancos. As chaves ficam só no servidor.</div></div><span class="sp"></span><button class="l" data-x>Fechar</button></div>' +
       '<div class="row" style="margin-top:12px"><label>Banco<select id="ebk-bk">' + Object.keys(BANCOS).map(function (k) { return '<option value="' + k + '">' + BANCOS[k] + '</option>'; }).join('') + '</select></label><span id="ebk-st" class="mut"></span></div>' +
       '<div id="ebk-m"></div>' +
       '<h3>Emitir cobrança</h3><form id="ebk-f" class="card"><div class="row">' +
