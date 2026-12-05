@@ -1,7 +1,7 @@
 /* Elos 360° Global — service worker do aplicativo.
    Páginas: rede primeiro, cópia local só se estiver sem internet.
    /api nunca é guardado em cache (dados sempre do servidor). */
-const CACHE = 'elos-app-v7';
+const CACHE = 'elos-app-v8';
 const BASE = ['/sistema', '/', '/elos-shim.js', '/elora.js', '/elora.css', '/elos-i18n.js', '/logo-circular.png', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {
