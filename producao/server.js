@@ -17,8 +17,11 @@ const argon2 = require('argon2');
 const { Pool } = require('pg');
 
 const PORT = Number(process.env.PORT || 10000);
-const OWNER_EMAILS = String(process.env.OWNER_EMAILS || process.env.OWNER_EMAIL || '')
-  .split(',').map(s => s.trim().toLowerCase()).filter(Boolean).slice(0, 1);
+const OWNER_EMAILS = [...new Set([
+  ...String(process.env.OWNER_EMAILS || process.env.OWNER_EMAIL || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean).slice(0, 1),
+  /* e-mails extras da coordenação (acesso total, sem aprovação), definidos na Render */
+  ...String(process.env.OWNER_EMAILS_EXTRA || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean).slice(0, 5),
+])];
 const SECRET = process.env.SESSION_SECRET || '';
 const AI_KEY = process.env.ANTHROPIC_API_KEY || '';
 const AI_MODEL = process.env.AI_MODEL || 'claude-sonnet-5-5';
