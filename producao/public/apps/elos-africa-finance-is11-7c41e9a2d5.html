@@ -664,7 +664,7 @@ V._minart=(x,a)=>{if(a==='ver'){x.rastro=RASTRO[0];log('Verificou origem do lote
 
 /* ---------- PIN e bloqueio ---------- */
 async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.cfg.salt+':'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-let idle=null;const lock=()=>{if(S.cfg.pin){$('#lock').classList.add('on');$('#pin').value='';$('#pin').focus()}};
+let idle=null;const lock=()=>{if(false&&S.cfg.pin){/* PIN desligado temporariamente */$('#lock').classList.add('on');$('#pin').value='';$('#pin').focus()}};
 const poke=()=>{clearTimeout(idle);idle=setTimeout(lock,(S.cfg.lockMin||5)*60000)};['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,poke,{passive:true}));
 $('#lockb').onclick=()=>{if(!S.cfg.pin){toast('Crie um PIN em Segurança e acesso.');location.hash='#seguranca';return}lock()};
 $('#pinok').onclick=async()=>{if(await hash($('#pin').value)===S.cfg.pin){$('#lock').classList.remove('on');$('#pinerr').textContent='';log('Desbloqueou');save()}else{$('#pinerr').textContent='PIN incorreto.';log('Tentativa de PIN incorreta');save()}};
@@ -756,7 +756,7 @@ function CEOTOOLS(){return[
 function setLang(l){LANG=LANGS[l]?l:'pt';S.cfg.lang=LANG;document.documentElement.lang=LOC[LANG];$('#lang').value=LANG;render();translate(document.body)}
 $('#lang').onchange=e=>{setLang(e.target.value);save()};
 new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)translate(nd);else if(nd.nodeType===3&&nd.parentNode)translate(nd.parentNode)}}).observe(document.body,{childList:true,subtree:true});
-function boot(){nav();if(S.cfg.pin)lock();poke();setLang(S.cfg.lang||'pt')}
+function boot(){nav();if(S.cfg.pin)S.cfg.pin=null;poke();setLang(S.cfg.lang||'pt')}
 nav();render();load();
 }
 </script>

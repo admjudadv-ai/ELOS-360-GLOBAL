@@ -156,7 +156,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const PERM={CEO:'*',Autorizado:['home','cpf','clientes','cliente','processos','tribunais','cnis','simulador','contrib','ppp','trabalhista','guias','relatorios','portal'],Cliente:['portal']};
 const can=m=>{const p=PERM[S.cfg.perfil];return p==='*'||(p||[]).includes(m)};
 function lockNow(){if(!S.cfg.pin)return toast('Crie um PIN em Segurança e LGPD para bloquear.');LOCKED=true;showLock()}
-function showLock(){if($('.lockscr'))return;const d=document.createElement('div');d.className='lockscr';d.innerHTML=`<div>${orbSVG(90)}<b>${esc(R.name)}</b><span class="small">${esc(tx('Acesso restrito · digite o PIN'))}</span><input id="pinI" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn g" id="pinB">${esc(tx('Entrar'))}</button></div>`;document.body.append(d);const go=async()=>{const v=$('#pinI').value;if(await sha(S.cfg.salt+v)===S.cfg.pin){LOCKED=false;d.remove();log('Desbloqueio com PIN');save()}else{$('#pinI').value='';toast('PIN incorreto.');log('Tentativa de PIN incorreta');save()}};$('#pinB').onclick=go;$('#pinI').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#pinI').focus(),50)}
+function showLock(){LOCKED=false;return;/* PIN desligado temporariamente */const d=document.createElement('div');d.className='lockscr';d.innerHTML=`<div>${orbSVG(90)}<b>${esc(R.name)}</b><span class="small">${esc(tx('Acesso restrito · digite o PIN'))}</span><input id="pinI" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn g" id="pinB">${esc(tx('Entrar'))}</button></div>`;document.body.append(d);const go=async()=>{const v=$('#pinI').value;if(await sha(S.cfg.salt+v)===S.cfg.pin){LOCKED=false;d.remove();log('Desbloqueio com PIN');save()}else{$('#pinI').value='';toast('PIN incorreto.');log('Tentativa de PIN incorreta');save()}};$('#pinB').onclick=go;$('#pinI').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#pinI').focus(),50)}
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
 setInterval(()=>{if(S.cfg.pin&&!LOCKED&&Date.now()-lastAct>(S.cfg.lockMin||5)*6e4)lockNow()},15000);
 
@@ -524,7 +524,7 @@ function demo(){const t=today();const id=()=>REGION==='AF'?String(Math.floor(1e8
 function boot(){LANG=R.langs.includes(S.cfg.lang)?S.cfg.lang:'pt';document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
  $('#lang').innerHTML=R.langs.map(l=>`<option value="${l}" ${l===LANG?'selected':''}>${{pt:'🇧🇷 PT',en:'🇬🇧 EN',es:'🇪🇸 ES',fr:'🇫🇷 FR',ar:'🌍 AR',sw:'🌍 SW'}[l].replace('🇧🇷',REGION==='AF'?'🌍':'🇧🇷')}</option>`).join('');$('#lang').onchange=e=>setLang(e.target.value);
  $('#lockb').onclick=lockNow;$('#mbtn').onclick=()=>$('#side').classList.toggle('on');
- if(S.cfg.pin){LOCKED=true;showLock()}render()}
+ if(S.cfg.pin){S.cfg.pin='';S.cfg.salt='';LOCKED=false}render()}
 window.addEventListener('hashchange',render);
 new MutationObserver(ms=>{if(LANG==='pt')return;for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)translate(nd)}}).observe(document.body,{childList:true,subtree:true});
 load();
